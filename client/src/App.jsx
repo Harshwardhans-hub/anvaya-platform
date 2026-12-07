@@ -37,6 +37,10 @@ function App() {
           <Route element={<ProtectedRoute />}>
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/profile" element={<StudentProfilePage />} />
+          </Route>
+
+          {/* Student-only Alumni Directory (mentors do not request mentorship from other mentors) */}
+          <Route element={<ProtectedRoute allowedRoles={['student', 'admin']} />}>
             <Route path="/alumni" element={<AlumniDirectoryPage />} />
           </Route>
 

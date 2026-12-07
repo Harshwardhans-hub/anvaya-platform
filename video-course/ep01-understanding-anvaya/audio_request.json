@@ -1,0 +1,10 @@
+{
+  "provider": "kokoro",
+  "lang": "hi",
+  "bgm": {
+    "mode": "generate",
+    "query": "warm calm educational piano and subtle marimba underscore",
+    "prompt": "warm calm educational acoustic marimba and soft modern piano underscore, uplifting minimal tech ambience, restrained light percussion, BPM 105, MAJOR"
+  },
+  "lines": []
+}

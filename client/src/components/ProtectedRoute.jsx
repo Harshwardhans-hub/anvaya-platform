@@ -3,17 +3,18 @@ import { useAuth } from '../context/AuthContext';
 import { Loader2 } from 'lucide-react';
 
 /**
- * ProtectedRoute — Route wrapper that enforces authentication.
+ * ProtectedRoute — Route wrapper that enforces authentication and optional role checks.
  *
  * HOW IT WORKS (viva explanation):
  * 1. Checks AuthContext to see if user is authenticated.
  * 2. While checking stored JWT on initial app mount (loading = true),
  *    shows a friendly loading spinner to prevent UI flickering.
  * 3. If no user is logged in, redirects to /login using React Router <Navigate />.
- * 4. If logged in, renders the nested child routes via <Outlet />.
+ * 4. If allowedRoles is provided and the user's role is not permitted, redirects to /dashboard.
+ * 5. Otherwise renders the nested child routes via <Outlet />.
  */
-const ProtectedRoute = () => {
-  const { isAuthenticated, loading } = useAuth();
+const ProtectedRoute = ({ allowedRoles }) => {
+  const { user, isAuthenticated, loading } = useAuth();
 
   if (loading) {
     return (
@@ -37,7 +38,15 @@ const ProtectedRoute = () => {
     );
   }
 
-  return isAuthenticated ? <Outlet /> : <Navigate to="/login" replace />;
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (allowedRoles && !allowedRoles.includes(user?.role)) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  return <Outlet />;
 };
 
 export default ProtectedRoute;

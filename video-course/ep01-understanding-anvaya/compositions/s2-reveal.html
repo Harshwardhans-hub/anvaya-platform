@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          background: var(--color-ground, #f6f4ef);
+          color: var(--color-ink, #0f172a);
+          font-family: "Inter", sans-serif;
+          overflow: hidden;
+        }
+        .s2-grid-bg {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(to right, rgba(29, 78, 216, 0.08) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(29, 78, 216, 0.08) 1px, transparent 1px);
+          background-size: 64px 64px;
+        }
+        .s2-header {
+          position: absolute;
+          left: 112px;
+          top: 56px;
+          right: 112px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+        .s2-kicker {
+          font-family: "JetBrains Mono", monospace;
+          font-size: 28px;
+          font-weight: 700;
+          color: #1d4ed8;
+          letter-spacing: 0.04em;
+          margin-bottom: 4px;
+        }
+        .s2-title {
+          font-family: "Outfit", sans-serif;
+          font-size: 50px;
+          font-weight: 800;
+          color: #0f172a;
+          line-height: 1.1;
+        }
+        .s2-stack-pills {
+          display: flex;
+          gap: 12px;
+        }
+        .s2-pill {
+          font-family: "JetBrains Mono", monospace;
+          font-size: 28px;
+          font-weight: 700;
+          padding: 10px 22px;
+          border-radius: 999px;
+          background: #dbeafe;
+          color: #1e3a8a;
+          border: 2px solid #1d4ed8;
+        }
+        .s2-hero-browser {
+          position: absolute;
+          left: 210px;
+          top: 190px;
+          width: 1500px;
+          height: 690px;
+          border-radius: 22px;
+          background: #ffffff;
+          border: 4px solid #0f172a;
+          box-shadow: 0 28px 60px rgba(15, 23, 42, 0.18);
+          overflow: hidden;
+        }
+        .s2-chrome {
+          height: 46px;
+          background: #0f172a;
+          display: flex;
+          align-items: center;
+          padding: 0 20px;
+          gap: 10px;
+        }
+        .s2-dot {
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          background: #475569;
+        }
+        .s2-url {
+          margin-left: 16px;
+          font-family: "JetBrains Mono", monospace;
+          font-size: 18px;
+          color: #cbd5e1;
+        }
+        .s2-screen-wrap {
+          position: relative;
+          width: 100%;
+          height: 644px;
+          overflow: hidden;
+          background: #ffffff;
+        }
+        .s2-img-full {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: top center;
+          display: block;
+        }
+        .s2-split-stage {
+          position: absolute;
+          left: 112px;
+          right: 112px;
+          top: 196px;
+          height: 685px;
+          display: flex;
+          gap: 44px;
+        }
+        .s2-pane {
+          flex: 1;
+          background: #ffffff;
+          border: 4px solid #0f172a;
+          border-radius: 22px;
+          box-shadow: 0 24px 52px rgba(15, 23, 42, 0.15);
+          overflow: hidden;
+          position: relative;
+        }
+        .s2-pane-student {
+          border-color: #1d4ed8;
+        }
+        .s2-pane-alumni {
+          border-color: #d97706;
+        }
+        .s2-pane-bar {
+          padding: 12px 20px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-family: "Outfit", sans-serif;
+          font-size: 30px;
+          font-weight: 700;
+          color: #ffffff;
+        }
+        .s2-bar-student { background: #1d4ed8; }
+        .s2-bar-alumni { background: #92400e; }
+        .s2-pane-tag {
+          font-family: "JetBrains Mono", monospace;
+          font-size: 28px;
+          padding: 4px 14px;
+          border-radius: 8px;
+          background: rgba(15, 23, 42, 0.35);
+          color: #ffffff;
+        }
+        .s2-pane-img {
+          width: 100%;
+          height: 556px;
+          object-fit: cover;
+          object-position: top center;
+          display: block;
+        }
+        .s2-guard-callout {
+          position: absolute;
+          left: 36px;
+          bottom: 20px;
+          right: 36px;
+          background: #0f172a;
+          color: #f8fafc;
+          border: 3px solid #f59e0b;
+          border-radius: 14px;
+          padding: 14px 20px;
+          font-size: 28px;
+          font-weight: 700;
+          box-shadow: 0 14px 30px rgba(15, 23, 42, 0.25);
+        }
+        .s2-nav-highlight {
+          position: absolute;
+          left: 165px;
+          top: 66px;
+          width: 245px;
+          height: 44px;
+          border: 4px solid #f59e0b;
+          border-radius: 12px;
+          background: rgba(245, 158, 11, 0.14);
+          pointer-events: none;
+        }
+        .s2-guard-accent { color: #fde68a; }
+        .s2-cursor {
+          position: absolute;
+          left: 560px;
+          top: 320px;
+          width: 44px;
+          height: 44px;
+          pointer-events: none;
+          z-index: 20;
+        }
+      </style>
+
+      <div id="root" data-composition-id="s2-reveal" data-width="1920" data-height="1080">
+        <div class="s2-grid-bg" data-layout-ignore></div>
+
+        <div id="s2-stage" class="clip" data-start="0" data-duration="12.5">
+          <div id="s2-header" class="s2-header">
+            <div>
+              <div class="s2-kicker">LIVE REAL APPLICATION · PORT 5173 + 5000</div>
+              <div class="s2-title">Meet ANVAYA — Two Dedicated Role Views</div>
+            </div>
+            <div class="s2-stack-pills">
+              <div class="s2-pill">React 19 + Vite 8</div>
+              <div class="s2-pill">Express 5 + MongoDB</div>
+            </div>
+          </div>
+
+          <!-- Beat 1: Real Landing Screen Plate -->
+          <div id="s2-landing-frame" class="s2-hero-browser">
+            <div class="s2-chrome">
+              <div class="s2-dot"></div>
+              <div class="s2-dot"></div>
+              <div class="s2-dot"></div>
+              <div class="s2-url" data-layout-ignore>http://localhost:5173/</div>
+            </div>
+            <div class="s2-screen-wrap" data-layout-allow-overflow>
+              <img id="s2-landing-img" class="s2-img-full" src="assets/ui/landing-hero.png" alt="Real ANVAYA Landing Page" />
+            </div>
+          </div>
+
+          <!-- Beat 2: Role Split (Real Student vs Alumni Dashboards) -->
+          <div id="s2-split" class="s2-split-stage">
+            <div id="s2-pane-left" class="s2-pane s2-pane-student" data-layout-allow-overflow>
+              <div class="s2-pane-bar s2-bar-student">
+                <span>Student View (Ananya)</span>
+                <span class="s2-pane-tag">Ranked Matches + Directory</span>
+              </div>
+              <img id="s2-img-left" class="s2-pane-img" src="assets/ui/student-dashboard.png" alt="Real Student Dashboard" />
+              <div id="s2-note-left" class="s2-guard-callout">
+                Sees <span class="s2-guard-accent">84% / 52% Match Cards</span> &amp; searches Alumni Directory
+              </div>
+            </div>
+
+            <div id="s2-pane-right" class="s2-pane s2-pane-alumni" data-layout-allow-overflow>
+              <div class="s2-pane-bar s2-bar-alumni">
+                <span>Alumni Mentor View (Kabir)</span>
+                <span class="s2-pane-tag">/alumni Route Hidden</span>
+              </div>
+              <img id="s2-img-right" class="s2-pane-img" src="assets/ui/alumni-dashboard.png" alt="Real Alumni Dashboard" />
+              <div id="s2-nav-highlight" class="s2-nav-highlight" data-layout-ignore></div>
+              <div id="s2-note-right" class="s2-guard-callout">
+                <span class="s2-guard-accent">Directory Disabled:</span> Mentors only Accept &amp; Schedule requests
+              </div>
+            </div>
+
+            <div id="s2-cursor" class="s2-cursor" data-layout-ignore>
+              <svg viewBox="0 0 36 36" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 3 L30 16 L18 20 L13 31 Z" fill="#F59E0B" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        const tl = gsap.timeline({ paused: true });
+
+        tl.fromTo(
+          "#s2-header",
+          { y: -24, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.45, ease: "power4.out" },
+          0,
+        );
+        tl.fromTo(
+          "#s2-landing-frame",
+          { scale: 0.88, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.6, ease: "expo.out" },
+          0.1,
+        );
+        // Gentle zoom push on real Landing UI
+        tl.fromTo(
+          "#s2-landing-img",
+          { scale: 1.0 },
+          { scale: 1.05, duration: 3.3, ease: "power2.inOut" },
+          0.6,
+        );
+
+        // At 3.7s: transition from Landing Frame into Split Student/Alumni Role Dashboards
+        tl.to(
+          "#s2-landing-frame",
+          { scale: 0.9, opacity: 0, duration: 0.35, ease: "power3.in" },
+          3.7,
+        );
+        tl.fromTo(
+          "#s2-split",
+          { opacity: 0 },
+          { opacity: 1, duration: 0.25, ease: "power2.out" },
+          4.0,
+        );
+        tl.fromTo(
+          "#s2-pane-left",
+          { x: -80, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.55, ease: "power4.out" },
+          4.05,
+        );
+        tl.fromTo(
+          "#s2-pane-right",
+          { x: 80, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.55, ease: "power4.out" },
+          4.25,
+        );
+
+        // Callout tags land when voice names Student vs Alumni boundary
+        tl.fromTo(
+          "#s2-note-left",
+          { y: 24, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.3)" },
+          5.3,
+        );
+        tl.fromTo(
+          "#s2-note-right",
+          { y: 24, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.3)" },
+          7.8,
+        );
+
+        // Cursor pointer moves cleanly over 84% card and depresses
+        tl.fromTo(
+          "#s2-cursor",
+          { x: 40, y: 280, opacity: 0 },
+          { x: -340, y: 220, opacity: 1, duration: 0.7, ease: "power3.out" },
+          5.5,
+        );
+        tl.to("#s2-cursor", { scale: 0.82, duration: 0.09, yoyo: true, repeat: 1, ease: "power2.in" }, 6.35);
+        tl.to("#s2-cursor", { x: 640, y: -255, duration: 0.85, ease: "power2.inOut" }, 8.1);
+        tl.fromTo(
+          "#s2-nav-highlight",
+          { scale: 0.8, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.4)" },
+          9.0,
+        );
+        tl.to(
+          "#s2-nav-highlight",
+          { scale: 1.08, duration: 0.55, yoyo: true, repeat: 3, ease: "sine.inOut" },
+          9.6,
+        );
+        tl.fromTo(
+          "#s2-img-right",
+          { scale: 1.0 },
+          { scale: 1.045, duration: 2.9, ease: "power2.inOut" },
+          8.9,
+        );
+
+        window.__timelines["s2-reveal"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

@@ -289,6 +289,12 @@ img {
   outline: none;
 }
 
+.form-input.form-input--icon,
+.form-input--icon {
+  padding-left: 2.75rem !important;
+  padding-right: 2.75rem !important;
+}
+
 .form-input:focus {
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px var(--color-primary-50);

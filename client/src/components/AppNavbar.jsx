@@ -34,7 +34,9 @@ const AppNavbar = () => {
 
   const navItems = [
     { label: 'Dashboard', path: '/dashboard', icon: <LayoutDashboard size={17} /> },
-    { label: 'Alumni Directory', path: '/alumni', icon: <Users size={17} /> },
+    ...(user?.role !== 'alumni'
+      ? [{ label: 'Alumni Directory', path: '/alumni', icon: <Users size={17} /> }]
+      : []),
     { label: 'My Profile', path: '/profile', icon: <User size={17} /> },
   ];
 

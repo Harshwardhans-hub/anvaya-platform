@@ -1,0 +1,567 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1600" width="2400" height="1600">
+  <defs>
+    <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#042456"/><stop offset="50%" stop-color="#0B4396"/><stop offset="100%" stop-color="#05285E"/></linearGradient>
+    <linearGradient id="secGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#07449D"/><stop offset="100%" stop-color="#1162CE"/></linearGradient>
+    <linearGradient id="barBlue" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0B4DB8"/><stop offset="100%" stop-color="#1D70EC"/></linearGradient>
+    <linearGradient id="barTeal" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#00839E"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient>
+    <linearGradient id="barGreen" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#087E40"/><stop offset="100%" stop-color="#16A34A"/></linearGradient>
+    <linearGradient id="barAmber" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#E67E00"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient>
+  </defs>
+  <rect x="0" y="0" width="2400" height="1600" fill="#F5F9FF"/>
+  <rect x="8" y="8" width="2384" height="1584" rx="14" ry="14" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+  <rect x="8" y="8" width="2384" height="146" rx="12" ry="12" fill="url(#hdrGrad)"/>
+  <rect x="8" y="134" width="2384" height="20" fill="url(#hdrGrad)"/>
+  <text x="42" y="92" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="78" font-weight="900" fill="#FFFFFF" text-anchor="start" letter-spacing="1.5">ANVAYA</text>
+  <line x1="392" y1="26" x2="392" y2="102" stroke="#60A5FA" stroke-width="2.5"/>
+  <text x="418" y="60" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="38" font-weight="800" fill="#FFFFFF" text-anchor="start">ANVAYA: A Student–Alumni Mentorship Platform with</text>
+  <text x="418" y="103" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="38" font-weight="800" fill="#FFFFFF" text-anchor="start">Transparent Profile-Based Recommendations</text>
+  <line x1="24" y1="114" x2="2080" y2="114" stroke="#3B82F6" stroke-width="1" opacity="0.45"/>
+  <text x="320" y="138" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="19" font-weight="600" fill="#E2EEFF" text-anchor="middle">Department of Computer Science and Engineering</text>
+  <text x="645" y="138" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="19" font-weight="600" fill="#93C5FD" text-anchor="middle">|</text>
+  <text x="970" y="138" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="19" font-weight="600" fill="#E2EEFF" text-anchor="middle">Acropolis Institute of Technology &amp; Research, Indore</text>
+  <rect x="2124" y="20" width="246" height="122" rx="14" ry="14" fill="#FFFFFF"/>
+  <ellipse cx="2247.0" cy="64" rx="56" ry="19" transform="rotate(-18 2247.0 64)" fill="none" stroke="#0055A5" stroke-width="3.2"/>
+  <ellipse cx="2247.0" cy="64" rx="56" ry="19" transform="rotate(18 2247.0 64)" fill="none" stroke="#D92D20" stroke-width="3.2"/>
+  <ellipse cx="2247.0" cy="64" rx="50" ry="15" fill="none" stroke="#008B8B" stroke-width="2.6"/>
+  <circle cx="2247.0" cy="64" r="18" fill="#0B3B8C"/>
+  <rect x="2237.0" y="55" width="20" height="3.2" fill="#FFFFFF"/>
+  <rect x="2239.0" y="59" width="3" height="12" fill="#FFFFFF"/>
+  <rect x="2245.5" y="59" width="3" height="12" fill="#FFFFFF"/>
+  <rect x="2252.0" y="59" width="3" height="12" fill="#FFFFFF"/>
+  <rect x="2236.0" y="71" width="22" height="3.2" fill="#FFFFFF"/>
+  <text x="2247.0" y="120" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="27" font-weight="900" fill="#062B66" text-anchor="middle" letter-spacing="1">ACROPOLIS</text>
+  <text x="2327.0" y="106" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#062B66" text-anchor="start">®</text>
+  <rect x="22" y="162" width="774" height="1174" rx="12" ry="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <rect x="812" y="162" width="776" height="1174" rx="12" ry="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <rect x="1604" y="162" width="774" height="1174" rx="12" ry="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <rect x="34" y="172" width="750" height="30" rx="9" ry="9" fill="url(#secGrad)"/>
+  <text x="48" y="193" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="17.5" font-weight="800" fill="#FFFFFF" text-anchor="start">1. Introduction</text>
+  <text x="38" y="216.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="500" fill="#1E293B" text-anchor="start">Students often need guidance from experienced alumni on technical skills, career direction</text>
+  <text x="38" y="233.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="500" fill="#1E293B" text-anchor="start">and professional development. Yet student–alumni interaction can remain fragmented across</text>
+  <text x="38" y="251.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="500" fill="#1E293B" text-anchor="start">personal contacts and external platforms.</text>
+  <rect x="36" y="270.5" width="746" height="66" rx="10" ry="10" fill="#EEF5FF" stroke="#93C5FD" stroke-width="1.4"/>
+  <circle cx="74" cy="303.5" r="19" fill="none" stroke="#1D4ED8" stroke-width="2.8"/>
+  <circle cx="74" cy="303.5" r="11" fill="none" stroke="#1D4ED8" stroke-width="2.4"/>
+  <circle cx="74" cy="303.5" r="4.5" fill="#1D4ED8"/>
+  <path d="M 78 299.5 L 93 284.5" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="108" y="291.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="16.5" font-weight="800" fill="#062B66" text-anchor="start">Problem Statement</text>
+  <text x="108" y="309.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="500" fill="#0F172A" text-anchor="start">A contact list alone does not identify a relevant mentor or provide a structured</text>
+  <text x="108" y="326.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="500" fill="#0F172A" text-anchor="start">way to request guidance, track a response and retain session details.</text>
+  <text x="38" y="356.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="16.5" font-weight="800" fill="#062B66" text-anchor="start">Why ANVAYA?</text>
+  <text x="40" y="374.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15.4" font-weight="700" fill="#0A3D8F" text-anchor="start">•</text>
+  <text x="55" y="374.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.4" font-weight="500" fill="#0F172A" text-anchor="start">Creates a centralized point for student–alumni discovery.</text>
+  <text x="40" y="393.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15.4" font-weight="700" fill="#0A3D8F" text-anchor="start">•</text>
+  <text x="55" y="393.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.4" font-weight="500" fill="#0F172A" text-anchor="start">Uses profile attributes to rank potentially relevant alumni.</text>
+  <text x="40" y="411.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15.4" font-weight="700" fill="#0A3D8F" text-anchor="start">•</text>
+  <text x="55" y="411.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.4" font-weight="500" fill="#0F172A" text-anchor="start">Keeps mentorship requests, responses, schedule details and in-app updates</text>
+  <text x="55" y="428.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.4" font-weight="500" fill="#0F172A" text-anchor="start">in one workflow.</text>
+  <rect x="34" y="452.5" width="750" height="30" rx="9" ry="9" fill="url(#secGrad)"/>
+  <text x="48" y="473.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="17.5" font-weight="800" fill="#FFFFFF" text-anchor="start">2. Objectives</text>
+  <text x="40" y="498.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15.4" font-weight="700" fill="#0A3D8F" text-anchor="start">•</text>
+  <text x="55" y="498.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.4" font-weight="500" fill="#0F172A" text-anchor="start">Provide authenticated student and alumni account experiences.</text>
+  <text x="40" y="518.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15.4" font-weight="700" fill="#0A3D8F" text-anchor="start">•</text>
+  <text x="55" y="518.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.4" font-weight="500" fill="#0F172A" text-anchor="start">Maintain structured profiles for discovery and matching.</text>
+  <text x="40" y="537.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15.4" font-weight="700" fill="#0A3D8F" text-anchor="start">•</text>
+  <text x="55" y="537.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.4" font-weight="500" fill="#0F172A" text-anchor="start">Let students browse the alumni directory and send mentorship requests.</text>
+  <text x="40" y="557.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15.4" font-weight="700" fill="#0A3D8F" text-anchor="start">•</text>
+  <text x="55" y="557.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.4" font-weight="500" fill="#0F172A" text-anchor="start">Support alumni responses, request-status updates and session scheduling.</text>
+  <text x="40" y="576.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15.4" font-weight="700" fill="#0A3D8F" text-anchor="start">•</text>
+  <text x="55" y="576.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.4" font-weight="500" fill="#0F172A" text-anchor="start">Provide in-app notifications for workflow events.</text>
+  <text x="40" y="596.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15.4" font-weight="700" fill="#0A3D8F" text-anchor="start">•</text>
+  <text x="55" y="596.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.4" font-weight="500" fill="#0F172A" text-anchor="start">Rank alumni using a transparent, deterministic profile score.</text>
+  <rect x="34" y="621.5" width="750" height="30" rx="9" ry="9" fill="url(#secGrad)"/>
+  <text x="48" y="642.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="17.5" font-weight="800" fill="#FFFFFF" text-anchor="start">3. Current vs. ANVAYA Workflow</text>
+  <rect x="34" y="663.5" width="750" height="34" rx="6" ry="6" fill="#6F0D10"/>
+  <text x="44" y="685.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="start">EXISTING SYSTEM</text>
+  <text x="250" y="677.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="start">LIMITATION IDENTIFIED</text>
+  <text x="250" y="690.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="start">IN PROJECT STUDY</text>
+  <text x="542" y="685.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="start">ANVAYA WORKFLOW</text>
+  <rect x="34" y="697.5" width="750" height="33" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="242" y1="697.5" x2="242" y2="730.5" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="534" y1="697.5" x2="534" y2="730.5" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="42" y="717.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.6" font-weight="600" fill="#0F172A" text-anchor="start">Traditional alumni networks</text>
+  <text x="250" y="711.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="500" fill="#1E293B" text-anchor="start">Depend on personal contacts;</text>
+  <text x="250" y="724.7" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="500" fill="#1E293B" text-anchor="start">discovery is unstructured.</text>
+  <text x="542" y="711.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A" text-anchor="start">Directory + profile-based</text>
+  <text x="542" y="724.7" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A" text-anchor="start">discovery</text>
+  <rect x="34" y="730.5" width="750" height="33" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="242" y1="730.5" x2="242" y2="763.5" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="534" y1="730.5" x2="534" y2="763.5" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="42" y="750.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.6" font-weight="600" fill="#0F172A" text-anchor="start">Social networking platforms</text>
+  <text x="250" y="744.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="500" fill="#1E293B" text-anchor="start">General-purpose; not</text>
+  <text x="250" y="757.7" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="500" fill="#1E293B" text-anchor="start">institution-specific.</text>
+  <text x="542" y="744.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A" text-anchor="start">Student/alumni role-aware</text>
+  <text x="542" y="757.7" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A" text-anchor="start">workflows</text>
+  <rect x="34" y="763.5" width="750" height="33" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="242" y1="763.5" x2="242" y2="796.5" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="534" y1="763.5" x2="534" y2="796.5" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="42" y="783.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.6" font-weight="600" fill="#0F172A" text-anchor="start">College alumni portals</text>
+  <text x="250" y="777.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="500" fill="#1E293B" text-anchor="start">Often limited to basic</text>
+  <text x="250" y="790.7" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="500" fill="#1E293B" text-anchor="start">information and interaction.</text>
+  <text x="542" y="777.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A" text-anchor="start">Discovery + mentorship</text>
+  <text x="542" y="790.7" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A" text-anchor="start">request lifecycle</text>
+  <rect x="34" y="796.5" width="750" height="33" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="242" y1="796.5" x2="242" y2="829.5" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="534" y1="796.5" x2="534" y2="829.5" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="42" y="816.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.6" font-weight="600" fill="#0F172A" text-anchor="start">Messaging platforms</text>
+  <text x="250" y="810.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="500" fill="#1E293B" text-anchor="start">Requests and shared</text>
+  <text x="250" y="823.7" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="500" fill="#1E293B" text-anchor="start">information are difficult to track.</text>
+  <text x="542" y="810.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A" text-anchor="start">Stored request status +</text>
+  <text x="542" y="823.7" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A" text-anchor="start">in-app updates</text>
+  <rect x="34" y="829.5" width="750" height="33" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="242" y1="829.5" x2="242" y2="862.5" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="534" y1="829.5" x2="534" y2="862.5" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="42" y="849.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.6" font-weight="600" fill="#0F172A" text-anchor="start">Generic AI platforms</text>
+  <text x="250" y="843.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="500" fill="#1E293B" text-anchor="start">Lack verified institution-</text>
+  <text x="250" y="856.7" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="500" fill="#1E293B" text-anchor="start">specific alumni context.</text>
+  <text x="542" y="843.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A" text-anchor="start">Ranking uses student/alumni</text>
+  <text x="542" y="856.7" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A" text-anchor="start">profile attributes</text>
+  <text x="38" y="874.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.4" font-weight="500" fill="#334155" text-anchor="start" font-style="italic">Comparison summarises the gaps listed in the ANVAYA synopsis and major project report;</text>
+  <text x="38" y="888.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.4" font-weight="500" fill="#334155" text-anchor="start" font-style="italic">it is not a measured platform benchmark.</text>
+  <rect x="34" y="910.5" width="750" height="30" rx="9" ry="9" fill="url(#secGrad)"/>
+  <text x="48" y="931.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="17.5" font-weight="800" fill="#FFFFFF" text-anchor="start">4. Project Scope</text>
+  <text x="38" y="956.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#062B66" text-anchor="start">Student-Facing Functions</text>
+  <text x="40" y="973.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14.8" font-weight="700" fill="#0A3D8F" text-anchor="start">•</text>
+  <text x="55" y="973.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="500" fill="#0F172A" text-anchor="start">Create and maintain a student profile.</text>
+  <text x="40" y="991.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14.8" font-weight="700" fill="#0A3D8F" text-anchor="start">•</text>
+  <text x="55" y="991.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="500" fill="#0F172A" text-anchor="start">Browse alumni profiles and view ranked suggestions.</text>
+  <text x="40" y="1008.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14.8" font-weight="700" fill="#0A3D8F" text-anchor="start">•</text>
+  <text x="55" y="1008.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="500" fill="#0F172A" text-anchor="start">Submit mentorship requests and view request status.</text>
+  <text x="38" y="1030.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#062B66" text-anchor="start">Alumni-Facing Functions</text>
+  <text x="40" y="1047.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14.8" font-weight="700" fill="#0A3D8F" text-anchor="start">•</text>
+  <text x="55" y="1047.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="500" fill="#0F172A" text-anchor="start">Maintain professional profile information.</text>
+  <text x="40" y="1064.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14.8" font-weight="700" fill="#0A3D8F" text-anchor="start">•</text>
+  <text x="55" y="1064.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="500" fill="#0F172A" text-anchor="start">Review incoming mentorship requests and accept or reject them.</text>
+  <text x="40" y="1082.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14.8" font-weight="700" fill="#0A3D8F" text-anchor="start">•</text>
+  <text x="55" y="1082.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="500" fill="#0F172A" text-anchor="start">View scheduled session details and in-app workflow updates.</text>
+  <text x="38" y="1103.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#062B66" text-anchor="start">Profile Attributes Used for Matching</text>
+  <rect x="34" y="1110.5" width="750" height="24" rx="5" ry="5" fill="#6F0D10"/>
+  <text x="44" y="1127.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="start">STUDENT PROFILE</text>
+  <text x="402" y="1127.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="start">ALUMNI PROFILE</text>
+  <rect x="34" y="1134.5" width="750" height="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="394" y1="1134.5" x2="394" y2="1158.5" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="44" y="1151.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.3" font-weight="600" fill="#0F172A" text-anchor="start">Skills • interests • branch • career goals</text>
+  <text x="402" y="1151.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.3" font-weight="600" fill="#0F172A" text-anchor="start">Skills • expertise • organisation • designation</text>
+  <text x="38" y="1172.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#062B66" text-anchor="start">Research Context</text>
+  <rect x="34" y="1178.5" width="750" height="24" rx="5" ry="5" fill="#6F0D10"/>
+  <text x="44" y="1195.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="start">STUDY</text>
+  <text x="222" y="1195.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="start">RELEVANCE TO ANVAYA</text>
+  <rect x="34" y="1202.5" width="750" height="31" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="214" y1="1202.5" x2="214" y2="1233.5" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="44" y="1218.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.2" font-weight="700" fill="#0F172A" text-anchor="start">VineUp pilot [1]</text>
+  <text x="222" y="1216.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="500" fill="#1E293B" text-anchor="start">An engineering alumni-industry mentor matching pilot with four</text>
+  <text x="222" y="1229.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="500" fill="#1E293B" text-anchor="start">mentor–mentee pairs over nine months; a small pilot, not a benchmark.</text>
+  <rect x="34" y="1233.5" width="750" height="22" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="214" y1="1233.5" x2="214" y2="1255.5" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="44" y="1249.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.2" font-weight="700" fill="#0F172A" text-anchor="start">Alumni mentoring [2]</text>
+  <text x="222" y="1247.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="500" fill="#1E293B" text-anchor="start">Examines alumni mentoring in relation to student satisfaction.</text>
+  <rect x="34" y="1255.5" width="750" height="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="214" y1="1255.5" x2="214" y2="1277.5" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="44" y="1271.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.2" font-weight="700" fill="#0F172A" text-anchor="start">Higher-ed review [3]</text>
+  <text x="222" y="1269.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="500" fill="#1E293B" text-anchor="start">A systematic review that conceptualises mentoring in higher education.</text>
+  <rect x="34" y="1277.5" width="750" height="22" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="214" y1="1277.5" x2="214" y2="1299.5" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="44" y="1293.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.2" font-weight="700" fill="#0F172A" text-anchor="start">MentorHub [4]</text>
+  <text x="222" y="1291.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="500" fill="#1E293B" text-anchor="start">Technology-supported peer-mentor referral; not an alumni-matching platform.</text>
+  <rect x="825" y="172" width="750" height="30" rx="9" ry="9" fill="url(#secGrad)"/>
+  <text x="839" y="193" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="17.5" font-weight="800" fill="#FFFFFF" text-anchor="start">5. System Architecture</text>
+  <text x="829" y="216.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="500" fill="#1E293B" text-anchor="start">ANVAYA follows a three-tier client-server architecture. The browser sends requests to the</text>
+  <text x="829" y="232.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="500" fill="#1E293B" text-anchor="start">API, which applies authentication, role checks and application logic before accessing</text>
+  <text x="829" y="249.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="500" fill="#1E293B" text-anchor="start">persistent records.</text>
+  <rect x="831" y="267.5" width="738" height="52" rx="11" ry="11" fill="#E9F4FF" stroke="#7EB8EC" stroke-width="1.7"/>
+  <rect x="856" y="281.5" width="34" height="20" rx="3" ry="3" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2"/>
+  <line x1="864" y1="305.5" x2="882" y2="305.5" stroke="#1E3A8A" stroke-width="2.1"/>
+  <line x1="873" y1="301.5" x2="873" y2="305.5" stroke="#1E3A8A" stroke-width="2.1"/>
+  <text x="1235" y="288.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#0F172A" text-anchor="middle">PRESENTATION TIER – React + Vite Client</text>
+  <text x="1235" y="307.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.6" font-weight="600" fill="#334155" text-anchor="middle">Student &amp; alumni views  |  Directory  |  Profile forms</text>
+  <line x1="1200.0" y1="319.5" x2="1200.0" y2="326.5" stroke="#0B3B8C" stroke-width="2.2"/>
+  <polygon points="1195.0,324.5 1205.0,324.5 1200.0,331.5" fill="#0B3B8C"/>
+  <rect x="831" y="331.5" width="738" height="52" rx="11" ry="11" fill="#F2EEFD" stroke="#A695E3" stroke-width="1.7"/>
+  <rect x="857" y="344.5" width="32" height="7.5" rx="2" ry="2" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8"/>
+  <circle cx="863" cy="348.3" r="1.4" fill="#1E3A8A"/>
+  <rect x="857" y="354.0" width="32" height="7.5" rx="2" ry="2" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8"/>
+  <circle cx="863" cy="357.8" r="1.4" fill="#1E3A8A"/>
+  <rect x="857" y="363.5" width="32" height="7.5" rx="2" ry="2" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8"/>
+  <circle cx="863" cy="367.3" r="1.4" fill="#1E3A8A"/>
+  <text x="1235" y="352.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#0F172A" text-anchor="middle">APPLICATION TIER – Node.js + Express API</text>
+  <text x="1235" y="371.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.6" font-weight="600" fill="#334155" text-anchor="middle">JWT verification  |  Role checks  |  Weighted ranking  |  Request workflow</text>
+  <line x1="1200.0" y1="383.5" x2="1200.0" y2="390.5" stroke="#0B3B8C" stroke-width="2.2"/>
+  <polygon points="1195.0,388.5 1205.0,388.5 1200.0,395.5" fill="#0B3B8C"/>
+  <rect x="831" y="395.5" width="738" height="52" rx="11" ry="11" fill="#E7F8EF" stroke="#70C59B" stroke-width="1.7"/>
+  <ellipse cx="873" cy="412.5" rx="15" ry="5" fill="#FFFFFF" stroke="#065F46" stroke-width="2"/>
+  <path d="M 858 412.5 L 858 430.5 A 15 5 0 0 0 888 430.5 L 888 412.5" fill="#FFFFFF" stroke="#065F46" stroke-width="2"/>
+  <path d="M 858 421.5 A 15 5 0 0 0 888 421.5" fill="none" stroke="#065F46" stroke-width="2"/>
+  <text x="1235" y="416.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#0F172A" text-anchor="middle">PERSISTENCE TIER – MongoDB Atlas + Mongoose</text>
+  <text x="1235" y="435.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.6" font-weight="600" fill="#334155" text-anchor="middle">User  |  StudentProfile  |  AlumniProfile  |  MentorshipRequest  |  Notification</text>
+  <text x="829" y="460.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.6" font-weight="500" fill="#0F172A" text-anchor="start"><tspan font-weight="800" fill="#062B66">Data Boundary:</tspan> The browser communicates with the API; the client does not access MongoDB directly.</text>
+  <text x="829" y="478.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14.2" font-weight="800" fill="#062B66" text-anchor="start">Implemented Workflow Components:</text>
+  <text x="831" y="493.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14.8" font-weight="700" fill="#0A3D8F" text-anchor="start">•</text>
+  <text x="846" y="493.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="500" fill="#0F172A" text-anchor="start">Role-aware registration and login with protected API routes.</text>
+  <text x="831" y="510.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14.8" font-weight="700" fill="#0A3D8F" text-anchor="start">•</text>
+  <text x="846" y="510.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="500" fill="#0F172A" text-anchor="start">Student/alumni profile records and an alumni directory.</text>
+  <text x="831" y="526.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14.8" font-weight="700" fill="#0A3D8F" text-anchor="start">•</text>
+  <text x="846" y="526.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="500" fill="#0F172A" text-anchor="start">Mentorship request creation, alumni responses and session scheduling.</text>
+  <text x="831" y="543.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14.8" font-weight="700" fill="#0A3D8F" text-anchor="start">•</text>
+  <text x="846" y="543.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="500" fill="#0F172A" text-anchor="start">In-app notifications for workflow updates.</text>
+  <rect x="825" y="563.5" width="750" height="30" rx="9" ry="9" fill="url(#secGrad)"/>
+  <text x="839" y="584.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="17.5" font-weight="800" fill="#FFFFFF" text-anchor="start">6. Recommendation Method</text>
+  <text x="829" y="606.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.2" font-weight="500" fill="#1E293B" text-anchor="start">The system compares student and alumni profile attributes and ranks candidate mentors using:</text>
+  <rect x="863" y="613.5" width="674" height="34" rx="11" ry="11" fill="#F3FBF4" stroke="#84CC8C" stroke-width="1.5"/>
+  <text x="1200.0" y="636.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="17.5" font-weight="800" fill="#0F172A" text-anchor="middle">Score(s, a) = 0.40M<tspan dy="4" font-size="12">skills</tspan><tspan dy="-4"> + </tspan>0.30M<tspan dy="4" font-size="12">interest</tspan><tspan dy="-4"> + </tspan>0.20M<tspan dy="4" font-size="12">career</tspan><tspan dy="-4"> + </tspan>0.10M<tspan dy="4" font-size="12">branch</tspan></text>
+  <circle cx="849" cy="666.5" r="7" fill="none" stroke="#1D4ED8" stroke-width="3" stroke-dasharray="4 2.2"/>
+  <circle cx="849" cy="666.5" r="2.6" fill="#1D4ED8"/>
+  <text x="869" y="671.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.8" font-weight="700" fill="#0F172A" text-anchor="start">Skills match</text>
+  <rect x="1049" y="659.5" width="255" height="15" rx="7.5" ry="7.5" fill="url(#barBlue)"/>
+  <text x="1314" y="671.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.8" font-weight="800" fill="#0F172A" text-anchor="start">40%</text>
+  <polygon points="849,686.5 859,691.5 849,696.5 839,691.5" fill="none" stroke="#0891B2" stroke-width="2"/>
+  <path d="M 839 696.5 L 849 701.5 L 859 696.5" fill="none" stroke="#0891B2" stroke-width="2"/>
+  <text x="869" y="698.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.8" font-weight="700" fill="#0F172A" text-anchor="start">Interests / expertise</text>
+  <rect x="1049" y="686.5" width="191" height="15" rx="7.5" ry="7.5" fill="url(#barTeal)"/>
+  <text x="1250" y="698.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.8" font-weight="800" fill="#0F172A" text-anchor="start">30%</text>
+  <rect x="840" y="714.0" width="18" height="13" rx="2" ry="2" fill="none" stroke="#15803D" stroke-width="2"/>
+  <path d="M 840 717.0 L 849 723.0 L 858 717.0" fill="none" stroke="#15803D" stroke-width="2"/>
+  <text x="869" y="725.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.8" font-weight="700" fill="#0F172A" text-anchor="start">Career goals</text>
+  <rect x="1049" y="713.5" width="127" height="15" rx="7.5" ry="7.5" fill="url(#barGreen)"/>
+  <text x="1186" y="725.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.8" font-weight="800" fill="#0F172A" text-anchor="start">20%</text>
+  <polygon points="849,740.5 860,745.5 849,750.0 838,745.5" fill="#D97706"/>
+  <path d="M 842.5 749.5 L 842.5 754.5 Q 849 757.5 855.5 754.5 L 855.5 749.5" fill="none" stroke="#D97706" stroke-width="1.9"/>
+  <text x="869" y="752.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.8" font-weight="700" fill="#0F172A" text-anchor="start">Branch relevance</text>
+  <rect x="1049" y="740.5" width="63" height="15" rx="7.5" ry="7.5" fill="url(#barAmber)"/>
+  <text x="1122" y="752.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.8" font-weight="800" fill="#0F172A" text-anchor="start">10%</text>
+  <rect x="1391" y="658.5" width="180" height="102" rx="12" ry="12" fill="#F3FBF4" stroke="#84CC8C" stroke-width="1.5"/>
+  <text x="1481" y="680.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.6" font-weight="700" fill="#0F172A" text-anchor="middle">Deterministic,</text>
+  <text x="1481" y="697.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.6" font-weight="700" fill="#0F172A" text-anchor="middle">rule-based</text>
+  <text x="1481" y="714.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.6" font-weight="700" fill="#0F172A" text-anchor="middle">ranking</text>
+  <text x="1481" y="731.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.6" font-weight="700" fill="#0F172A" text-anchor="middle">(not a trained</text>
+  <text x="1481" y="748.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.6" font-weight="700" fill="#0F172A" text-anchor="middle">ML model).</text>
+  <rect x="825" y="769.5" width="750" height="30" rx="9" ry="9" fill="url(#secGrad)"/>
+  <text x="839" y="790.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="17.5" font-weight="800" fill="#FFFFFF" text-anchor="start">7. Mentorship Workflow</text>
+  <rect x="825" y="821.5" width="136" height="110" rx="11" ry="11" fill="#EBF4FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="873.0" y="810.5" width="40" height="20" rx="10" ry="10" fill="#0D5BD9"/>
+  <text x="893.0" y="824.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">01</text>
+  <circle cx="890.0" cy="847.5" r="9.5" fill="none" stroke="#0B3B8C" stroke-width="2.5"/>
+  <line x1="897.5" y1="855.0" x2="904.5" y2="862.0" stroke="#0B3B8C" stroke-width="2.6"/>
+  <text x="893.0" y="878.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="800" fill="#0F172A" text-anchor="middle">DISCOVER</text>
+  <text x="893.0" y="894.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.6" font-weight="500" fill="#1E293B" text-anchor="middle">Browse alumni</text>
+  <text x="893.0" y="908.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.6" font-weight="500" fill="#1E293B" text-anchor="middle">directory</text>
+  <line x1="962" y1="877.5" x2="972" y2="877.5" stroke="#0B3B8C" stroke-width="2.2"/>
+  <polygon points="970,872.5 970,882.5 977,877.5" fill="#0B3B8C"/>
+  <rect x="978" y="821.5" width="136" height="110" rx="11" ry="11" fill="#EBF4FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="1026.0" y="810.5" width="40" height="20" rx="10" ry="10" fill="#0D5BD9"/>
+  <text x="1046.0" y="824.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">02</text>
+  <rect x="1035.5" y="851.5" width="5" height="10" rx="1" ry="1" fill="#0B3B8C"/>
+  <rect x="1043.5" y="845.5" width="5" height="16" rx="1" ry="1" fill="#0B3B8C"/>
+  <rect x="1051.5" y="841.5" width="5" height="20" rx="1" ry="1" fill="#0B3B8C"/>
+  <text x="1046.0" y="878.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="800" fill="#0F172A" text-anchor="middle">RANK</text>
+  <text x="1046.0" y="894.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.6" font-weight="500" fill="#1E293B" text-anchor="middle">View ranked</text>
+  <text x="1046.0" y="908.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.6" font-weight="500" fill="#1E293B" text-anchor="middle">recommendations</text>
+  <line x1="1115" y1="877.5" x2="1125" y2="877.5" stroke="#0B3B8C" stroke-width="2.2"/>
+  <polygon points="1123,872.5 1123,882.5 1130,877.5" fill="#0B3B8C"/>
+  <rect x="1131" y="821.5" width="136" height="110" rx="11" ry="11" fill="#ECFAEF" stroke="#86EFAC" stroke-width="1.5"/>
+  <rect x="1179.0" y="810.5" width="40" height="20" rx="10" ry="10" fill="#15803D"/>
+  <text x="1199.0" y="824.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">03</text>
+  <polygon points="1188.0,851.5 1210.0,841.5 1203.0,860.5 1198.0,854.0" fill="#15803D"/>
+  <text x="1199.0" y="878.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="800" fill="#0F172A" text-anchor="middle">REQUEST</text>
+  <text x="1199.0" y="894.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.6" font-weight="500" fill="#1E293B" text-anchor="middle">Send a</text>
+  <text x="1199.0" y="908.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.6" font-weight="500" fill="#1E293B" text-anchor="middle">mentorship</text>
+  <text x="1199.0" y="921.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.6" font-weight="500" fill="#1E293B" text-anchor="middle">request</text>
+  <line x1="1268" y1="877.5" x2="1278" y2="877.5" stroke="#0B3B8C" stroke-width="2.2"/>
+  <polygon points="1276,872.5 1276,882.5 1283,877.5" fill="#0B3B8C"/>
+  <rect x="1284" y="821.5" width="136" height="110" rx="11" ry="11" fill="#FFF4E5" stroke="#FDBA74" stroke-width="1.5"/>
+  <rect x="1332.0" y="810.5" width="40" height="20" rx="10" ry="10" fill="#EA580C"/>
+  <text x="1352.0" y="824.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">04</text>
+  <rect x="1340.0" y="842.0" width="24" height="17" rx="3" ry="3" fill="#EA580C"/>
+  <path d="M 1341.0 843.0 L 1352.0 851.5 L 1363.0 843.0" fill="none" stroke="#FFFFFF" stroke-width="1.9"/>
+  <text x="1352.0" y="878.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="800" fill="#0F172A" text-anchor="middle">RESPOND</text>
+  <text x="1352.0" y="894.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.6" font-weight="500" fill="#1E293B" text-anchor="middle">Alumni</text>
+  <text x="1352.0" y="908.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.6" font-weight="500" fill="#1E293B" text-anchor="middle">accepts or</text>
+  <text x="1352.0" y="921.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.6" font-weight="500" fill="#1E293B" text-anchor="middle">rejects</text>
+  <line x1="1421" y1="877.5" x2="1431" y2="877.5" stroke="#0B3B8C" stroke-width="2.2"/>
+  <polygon points="1429,872.5 1429,882.5 1436,877.5" fill="#0B3B8C"/>
+  <rect x="1437" y="821.5" width="136" height="110" rx="11" ry="11" fill="#EBF4FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="1485.0" y="810.5" width="40" height="20" rx="10" ry="10" fill="#0D5BD9"/>
+  <text x="1505.0" y="824.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">05</text>
+  <rect x="1493.5" y="842.0" width="23" height="18.5" rx="3" ry="3" fill="#FFFFFF" stroke="#0B3B8C" stroke-width="1.9"/>
+  <rect x="1493.5" y="842.0" width="23" height="6" rx="2" ry="2" fill="#0B3B8C"/>
+  <circle cx="1499.5" cy="853.5" r="1.5" fill="#0B3B8C"/>
+  <circle cx="1505.0" cy="853.5" r="1.5" fill="#0B3B8C"/>
+  <circle cx="1510.5" cy="853.5" r="1.5" fill="#0B3B8C"/>
+  <text x="1505.0" y="878.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="800" fill="#0F172A" text-anchor="middle">SCHEDULE</text>
+  <text x="1505.0" y="894.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.6" font-weight="500" fill="#1E293B" text-anchor="middle">Plan the</text>
+  <text x="1505.0" y="908.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.6" font-weight="500" fill="#1E293B" text-anchor="middle">mentorship</text>
+  <text x="1505.0" y="921.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.6" font-weight="500" fill="#1E293B" text-anchor="middle">session</text>
+  <rect x="825" y="941.5" width="750" height="30" rx="9" ry="9" fill="url(#secGrad)"/>
+  <text x="839" y="962.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="17.5" font-weight="800" fill="#FFFFFF" text-anchor="start">8. Technology Stack</text>
+  <rect x="825" y="983.5" width="750" height="25" rx="5" ry="5" fill="#073B8C"/>
+  <text x="837" y="1000.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="800" fill="#FFFFFF" text-anchor="start">LAYER</text>
+  <text x="1049" y="1000.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="800" fill="#FFFFFF" text-anchor="start">DOCUMENTED TECHNOLOGY / ROLE</text>
+  <rect x="825" y="1008.5" width="750" height="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="1039" y1="1008.5" x2="1039" y2="1030.5" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="837" y="1024.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="start">Frontend</text>
+  <text x="1049" y="1024.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="500" fill="#1E293B" text-anchor="start">React + Vite client interface</text>
+  <rect x="825" y="1030.5" width="750" height="22" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="1039" y1="1030.5" x2="1039" y2="1052.5" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="837" y="1046.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="start">Backend</text>
+  <text x="1049" y="1046.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="500" fill="#1E293B" text-anchor="start">Node.js + Express API</text>
+  <rect x="825" y="1052.5" width="750" height="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="1039" y1="1052.5" x2="1039" y2="1074.5" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="837" y="1068.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="start">Persistence</text>
+  <text x="1049" y="1068.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="500" fill="#1E293B" text-anchor="start">MongoDB Atlas + Mongoose</text>
+  <rect x="825" y="1074.5" width="750" height="22" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="1039" y1="1074.5" x2="1039" y2="1096.5" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="837" y="1090.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="start">Authentication</text>
+  <text x="1049" y="1090.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="500" fill="#1E293B" text-anchor="start">JWT-protected requests; bcrypt password hashing</text>
+  <rect x="825" y="1096.5" width="750" height="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="1039" y1="1096.5" x2="1039" y2="1118.5" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="837" y="1112.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="start">Communication</text>
+  <text x="1049" y="1112.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="500" fill="#1E293B" text-anchor="start">REST API between client and backend</text>
+  <rect x="825" y="1128.5" width="750" height="30" rx="9" ry="9" fill="url(#secGrad)"/>
+  <text x="839" y="1149.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="17.5" font-weight="800" fill="#FFFFFF" text-anchor="start">9. Testing &amp; Verification</text>
+  <rect x="825" y="1170.5" width="486" height="25" rx="5" ry="5" fill="#073B8C"/>
+  <text x="835" y="1187.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="800" fill="#FFFFFF" text-anchor="start">Test Category</text>
+  <text x="1109" y="1187.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="800" fill="#FFFFFF" text-anchor="start">Reported Result</text>
+  <rect x="825" y="1195.5" width="486" height="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="1099" y1="1195.5" x2="1099" y2="1217.5" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="835" y="1211.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.4" font-weight="600" fill="#0F172A" text-anchor="start">Automated checks (unit/integration)</text>
+  <text x="1109" y="1211.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.4" font-weight="800" fill="#0F172A" text-anchor="start">68 successful checks</text>
+  <rect x="825" y="1217.5" width="486" height="22" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="1099" y1="1217.5" x2="1099" y2="1239.5" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="835" y="1233.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.4" font-weight="600" fill="#0F172A" text-anchor="start">Browser checks (end-to-end journeys)</text>
+  <text x="1109" y="1233.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.4" font-weight="800" fill="#0F172A" text-anchor="start">12 successful checks</text>
+  <rect x="825" y="1239.5" width="486" height="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="1099" y1="1239.5" x2="1099" y2="1261.5" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="835" y="1255.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.4" font-weight="800" fill="#0F172A" text-anchor="start">Total</text>
+  <text x="1109" y="1255.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.4" font-weight="800" fill="#0F172A" text-anchor="start">80 successful checks</text>
+  <rect x="825" y="1261.5" width="486" height="22" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="1099" y1="1261.5" x2="1099" y2="1283.5" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="835" y="1277.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.4" font-weight="800" fill="#0F172A" text-anchor="start">Reported failures</text>
+  <text x="1109" y="1277.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.4" font-weight="800" fill="#0F172A" text-anchor="start">0</text>
+  <rect x="1323" y="1170.5" width="252" height="113" rx="10" ry="10" fill="#EFFAF1" stroke="#86EFAC" stroke-width="1.4"/>
+  <path d="M 1337.6 1185.0 L 1341.7 1189.0 L 1349.3 1180.0" fill="none" stroke="#15803D" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1361" y="1188.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.6" font-weight="700" fill="#0F172A" text-anchor="start">Registration &amp; login</text>
+  <path d="M 1337.6 1205.0 L 1341.7 1209.0 L 1349.3 1200.0" fill="none" stroke="#15803D" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1361" y="1208.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.6" font-weight="700" fill="#0F172A" text-anchor="start">Role-based access</text>
+  <path d="M 1337.6 1225.0 L 1341.7 1229.0 L 1349.3 1220.0" fill="none" stroke="#15803D" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1361" y="1228.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.6" font-weight="700" fill="#0F172A" text-anchor="start">Mentorship workflow</text>
+  <path d="M 1337.6 1245.0 L 1341.7 1249.0 L 1349.3 1240.0" fill="none" stroke="#15803D" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1361" y="1248.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.6" font-weight="700" fill="#0F172A" text-anchor="start">Session scheduling</text>
+  <path d="M 1337.6 1265.0 L 1341.7 1269.0 L 1349.3 1260.0" fill="none" stroke="#15803D" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1361" y="1268.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.6" font-weight="700" fill="#0F172A" text-anchor="start">Recommendation API</text>
+  <text x="829" y="1297.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.4" font-weight="600" fill="#334155" text-anchor="start">Note: These counts are from the project documentation (Phase 6 report) and were</text>
+  <text x="829" y="1311.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.4" font-weight="600" fill="#334155" text-anchor="start">not independently reproduced in this paper.</text>
+  <rect x="1616" y="172" width="750" height="30" rx="9" ry="9" fill="url(#secGrad)"/>
+  <text x="1630" y="193" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="17.5" font-weight="800" fill="#FFFFFF" text-anchor="start">10. Data Model</text>
+  <text x="1620" y="216" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="500" fill="#1E293B" text-anchor="start">Compact conceptual view of account roles, role-specific profiles, mentorship requests and in-app updates.</text>
+  <rect x="1826" y="226" width="330" height="62" rx="9" ry="9" fill="#EEF5FF" stroke="#1E40AF" stroke-width="1.7"/>
+  <rect x="1826" y="226" width="330" height="24" rx="9" ry="9" fill="#0A3D8F"/>
+  <rect x="1826" y="241" width="330" height="9" fill="#0A3D8F"/>
+  <text x="1991.0" y="243" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">User</text>
+  <text x="1991.0" y="265" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.3" font-weight="700" fill="#0F172A" text-anchor="middle">user_id (PK) • name • email</text>
+  <text x="1991.0" y="281" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.3" font-weight="700" fill="#0F172A" text-anchor="middle">role • authentication details</text>
+  <path d="M 1826 264 L 1776.0 264 L 1776.0 299" fill="none" stroke="#0B3B8C" stroke-width="2"/>
+  <polygon points="1771.0,296 1781.0,296 1776.0,302" fill="#0B3B8C"/>
+  <text x="1761" y="257" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="800" fill="#0F172A" text-anchor="middle">has (student)</text>
+  <path d="M 2156 264 L 2202.0 264 L 2202.0 299" fill="none" stroke="#0B3B8C" stroke-width="2"/>
+  <polygon points="2197.0,296 2207.0,296 2202.0,302" fill="#0B3B8C"/>
+  <text x="2221" y="257" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="800" fill="#0F172A" text-anchor="middle">has (alumni)</text>
+  <rect x="1626" y="302" width="300" height="62" rx="9" ry="9" fill="#ECFDF5" stroke="#059669" stroke-width="1.7"/>
+  <rect x="1626" y="302" width="300" height="24" rx="9" ry="9" fill="#047857"/>
+  <rect x="1626" y="317" width="300" height="9" fill="#047857"/>
+  <text x="1776.0" y="319" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">StudentProfile</text>
+  <text x="1776.0" y="341" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.3" font-weight="700" fill="#0F172A" text-anchor="middle">skills • interests • branch</text>
+  <text x="1776.0" y="357" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.3" font-weight="700" fill="#0F172A" text-anchor="middle">career_goals</text>
+  <rect x="2048" y="302" width="308" height="62" rx="9" ry="9" fill="#ECFEFF" stroke="#0E7490" stroke-width="1.7"/>
+  <rect x="2048" y="302" width="308" height="24" rx="9" ry="9" fill="#0E7490"/>
+  <rect x="2048" y="317" width="308" height="9" fill="#0E7490"/>
+  <text x="2202.0" y="319" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">AlumniProfile</text>
+  <text x="2202.0" y="341" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.1" font-weight="700" fill="#0F172A" text-anchor="middle">skills • expertise • organisation</text>
+  <text x="2202.0" y="357" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.1" font-weight="700" fill="#0F172A" text-anchor="middle">designation</text>
+  <rect x="1801" y="378" width="380" height="64" rx="9" ry="9" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.7"/>
+  <rect x="1801" y="378" width="380" height="24" rx="9" ry="9" fill="#2E3A9E"/>
+  <rect x="1801" y="393" width="380" height="9" fill="#2E3A9E"/>
+  <text x="1991.0" y="395" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">MentorshipRequest</text>
+  <text x="1991.0" y="418" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.2" font-weight="700" fill="#0F172A" text-anchor="middle">request_id • student_id • alumni_id</text>
+  <text x="1991.0" y="434" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.2" font-weight="700" fill="#0F172A" text-anchor="middle">status • message • session_details</text>
+  <path d="M 1776.0 364 L 1776.0 411 L 1798 411" fill="none" stroke="#0F172A" stroke-width="2"/>
+  <polygon points="1795,406 1795,416 1801,411" fill="#0F172A"/>
+  <text x="1766.0" y="390" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="800" fill="#0F172A" text-anchor="end">initiates</text>
+  <path d="M 2202.0 364 L 2202.0 411 L 2184 411" fill="none" stroke="#0F172A" stroke-width="2"/>
+  <polygon points="2187,406 2187,416 2181,411" fill="#0F172A"/>
+  <text x="2212.0" y="390" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="800" fill="#0F172A" text-anchor="start">receives</text>
+  <line x1="1991.0" y1="442" x2="1991.0" y2="457" stroke="#0F172A" stroke-width="2.2"/>
+  <polygon points="1986.0,455 1996.0,455 1991.0,462" fill="#0F172A"/>
+  <text x="2001.0" y="457" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="800" fill="#0F172A" text-anchor="start">triggers</text>
+  <rect x="1786" y="462" width="410" height="64" rx="9" ry="9" fill="#FFF7ED" stroke="#D97706" stroke-width="1.7"/>
+  <rect x="1786" y="462" width="410" height="24" rx="9" ry="9" fill="#D97706"/>
+  <rect x="1786" y="477" width="410" height="9" fill="#D97706"/>
+  <text x="1991.0" y="479" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">Notification</text>
+  <text x="1991.0" y="502" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.2" font-weight="700" fill="#0F172A" text-anchor="middle">notification_id • recipient_id • type</text>
+  <text x="1991.0" y="518" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.2" font-weight="700" fill="#0F172A" text-anchor="middle">message • is_read • created_at</text>
+  <text x="1620" y="540" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.4" font-weight="500" fill="#334155" text-anchor="start" font-style="italic">Conceptual view of the core ANVAYA records. Each user has the profile matching the account role,</text>
+  <text x="1620" y="554" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.4" font-weight="500" fill="#334155" text-anchor="start" font-style="italic">students initiate requests and alumni respond. Notifications represent workflow updates.</text>
+  <rect x="1616" y="574" width="750" height="30" rx="9" ry="9" fill="url(#secGrad)"/>
+  <text x="1630" y="595" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="17.5" font-weight="800" fill="#FFFFFF" text-anchor="start">11. Role-Based Interface</text>
+  <text x="1620" y="618.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="500" fill="#1E293B" text-anchor="start">The report defines separate functional modules for students and alumni, supported by</text>
+  <text x="1620" y="633.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="500" fill="#1E293B" text-anchor="start">profile-based alumni recommendations.</text>
+  <rect x="1616" y="651.0" width="366" height="118" rx="10" ry="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4"/>
+  <polygon points="1734,665.0 1749,671.0 1734,677.0 1719,671.0" fill="#0B4DB8"/>
+  <path d="M 1726 675.0 L 1726 681.0 Q 1734 684.0 1742 681.0 L 1742 675.0" fill="none" stroke="#0B4DB8" stroke-width="2"/>
+  <text x="1760" y="677.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="18.5" font-weight="800" fill="#0F172A" text-anchor="start">Student</text>
+  <path d="M 1677.2 693.4 L 1680.8 697.0 L 1687.6 689.0" fill="none" stroke="#1D4ED8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1698" y="697.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Profile management</text>
+  <path d="M 1677.2 709.4 L 1680.8 713.0 L 1687.6 705.0" fill="none" stroke="#1D4ED8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1698" y="713.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Alumni discovery</text>
+  <path d="M 1677.2 725.4 L 1680.8 729.0 L 1687.6 721.0" fill="none" stroke="#1D4ED8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1698" y="729.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Mentorship requests</text>
+  <path d="M 1677.2 741.4 L 1680.8 745.0 L 1687.6 737.0" fill="none" stroke="#1D4ED8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1698" y="745.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">View request status</text>
+  <path d="M 1677.2 757.4 L 1680.8 761.0 L 1687.6 753.0" fill="none" stroke="#1D4ED8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1698" y="761.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Receive notifications</text>
+  <rect x="1998" y="651.0" width="368" height="118" rx="10" ry="10" fill="#ECFDF5" stroke="#86EFAC" stroke-width="1.4"/>
+  <rect x="2102" y="665.0" width="24" height="16" rx="3" ry="3" fill="#15803D"/>
+  <rect x="2109" y="661.0" width="10" height="4" rx="1.2" ry="1.2" fill="none" stroke="#15803D" stroke-width="2"/>
+  <text x="2136" y="677.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="18.5" font-weight="800" fill="#0F172A" text-anchor="start">Alumni</text>
+  <path d="M 2059.2 693.4 L 2062.8 697.0 L 2069.6 689.0" fill="none" stroke="#15803D" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="2080" y="697.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Professional profile</text>
+  <path d="M 2059.2 709.4 L 2062.8 713.0 L 2069.6 705.0" fill="none" stroke="#15803D" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="2080" y="713.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">View incoming requests</text>
+  <path d="M 2059.2 725.4 L 2062.8 729.0 L 2069.6 721.0" fill="none" stroke="#15803D" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="2080" y="729.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Accept or reject requests</text>
+  <path d="M 2059.2 741.4 L 2062.8 745.0 L 2069.6 737.0" fill="none" stroke="#15803D" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="2080" y="745.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Schedule sessions</text>
+  <path d="M 2059.2 757.4 L 2062.8 761.0 L 2069.6 753.0" fill="none" stroke="#15803D" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="2080" y="761.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Manage session details</text>
+  <rect x="1616" y="777.0" width="750" height="30" rx="9" ry="9" fill="url(#secGrad)"/>
+  <text x="1630" y="798.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="17.5" font-weight="800" fill="#FFFFFF" text-anchor="start">12. Validation &amp; Limitations</text>
+  <rect x="1616" y="819.0" width="404" height="122" rx="10" ry="10" fill="#EFFAF1" stroke="#86EFAC" stroke-width="1.4"/>
+  <rect x="1616" y="819.0" width="404" height="25" rx="9" ry="9" fill="#D5F3DA"/>
+  <rect x="1616" y="835.0" width="404" height="9" fill="#D5F3DA"/>
+  <text x="1818" y="836.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.8" font-weight="800" fill="#062B66" text-anchor="middle">Verification Focus (from project records)</text>
+  <path d="M 1629.2 858.4 L 1632.8 862.0 L 1639.6 854.0" fill="none" stroke="#15803D" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1649" y="862.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.1" font-weight="600" fill="#0F172A" text-anchor="start">Registration, login and protected routes.</text>
+  <path d="M 1629.2 875.4 L 1632.8 879.0 L 1639.6 871.0" fill="none" stroke="#15803D" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1649" y="879.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.1" font-weight="600" fill="#0F172A" text-anchor="start">Student/alumni role checks and profile access.</text>
+  <path d="M 1629.2 892.4 L 1632.8 896.0 L 1639.6 888.0" fill="none" stroke="#15803D" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1649" y="896.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.1" font-weight="600" fill="#0F172A" text-anchor="start">Mentorship-request creation, duplicate prevention.</text>
+  <path d="M 1629.2 909.4 L 1632.8 913.0 L 1639.6 905.0" fill="none" stroke="#15803D" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1649" y="913.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.1" font-weight="600" fill="#0F172A" text-anchor="start">Session scheduling and in-app notifications.</text>
+  <path d="M 1629.2 926.4 L 1632.8 930.0 L 1639.6 922.0" fill="none" stroke="#15803D" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1649" y="930.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.1" font-weight="600" fill="#0F172A" text-anchor="start">Recommendation ranking, explanations and pagination.</text>
+  <rect x="2032" y="819.0" width="334" height="122" rx="10" ry="10" fill="#FFF8EB" stroke="#FCD34D" stroke-width="1.4"/>
+  <rect x="2032" y="819.0" width="334" height="25" rx="9" ry="9" fill="#FDE8BE"/>
+  <rect x="2032" y="835.0" width="334" height="9" fill="#FDE8BE"/>
+  <text x="2199" y="836.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.8" font-weight="800" fill="#0F172A" text-anchor="middle">Limitations</text>
+  <path d="M 2050 854.5 L 2058.5 868.5 L 2041.5 868.5 Z" fill="#FDE68A" stroke="#D97706" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="2050" y="867.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="800" fill="#92400E" text-anchor="middle">!</text>
+  <text x="2065" y="866.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#0F172A" text-anchor="start">The poster does not report a matching-</text>
+  <text x="2065" y="880.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#0F172A" text-anchor="start">accuracy percentage or benchmark.</text>
+  <path d="M 2050 894.5 L 2058.5 908.5 L 2041.5 908.5 Z" fill="#FDE68A" stroke="#D97706" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="2050" y="907.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="800" fill="#92400E" text-anchor="middle">!</text>
+  <text x="2065" y="906.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#0F172A" text-anchor="start">The available material does not document</text>
+  <text x="2065" y="920.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#0F172A" text-anchor="start">independent load, penetration or</text>
+  <text x="2065" y="935.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#0F172A" text-anchor="start">long-duration reliability testing.</text>
+  <text x="1620" y="955.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14.5" font-weight="800" fill="#062B66" text-anchor="start">Known Limitations</text>
+  <text x="1622" y="971.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14.3" font-weight="700" fill="#0A3D8F" text-anchor="start">•</text>
+  <text x="1637" y="971.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.3" font-weight="500" fill="#0F172A" text-anchor="start">Ranking uses fixed weights and stored profile text/tags; it does not learn from outcomes.</text>
+  <text x="1622" y="987.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14.3" font-weight="700" fill="#0A3D8F" text-anchor="start">•</text>
+  <text x="1637" y="987.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.3" font-weight="500" fill="#0F172A" text-anchor="start">Recommendation quality depends on profile completeness and accuracy.</text>
+  <text x="1622" y="1004.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14.3" font-weight="700" fill="#0A3D8F" text-anchor="start">•</text>
+  <text x="1637" y="1004.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.3" font-weight="500" fill="#0F172A" text-anchor="start">Concurrent and duplicate submissions and production security settings require further review.</text>
+  <rect x="1616" y="1024.5" width="750" height="30" rx="9" ry="9" fill="url(#secGrad)"/>
+  <text x="1630" y="1045.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="17.5" font-weight="800" fill="#FFFFFF" text-anchor="start">13. Conclusion &amp; Acknowledgement</text>
+  <text x="1620" y="1068.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="500" fill="#1E293B" text-anchor="start">ANVAYA brings alumni discovery, transparent profile-based ranking and mentorship coordination</text>
+  <text x="1620" y="1084.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="500" fill="#1E293B" text-anchor="start">into a role-aware web workflow. It simplifies student–alumni interaction and provides an</text>
+  <text x="1620" y="1099.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="500" fill="#1E293B" text-anchor="start">explainable, structured workflow for guidance and career support.</text>
+  <rect x="1618" y="1117.0" width="746" height="42" rx="9" ry="9" fill="#EEF5FF" stroke="#93C5FD" stroke-width="1.4"/>
+  <path d="M 1634 1136.0 L 1644 1129.0 L 1652 1135.0 L 1661 1129.0 L 1668 1138.0 L 1657 1147.0 L 1643 1147.0 Z" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2" stroke-linejoin="round"/>
+  <text x="1678" y="1134.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.3" font-weight="700" fill="#062B66" text-anchor="start">We thank Prof. Seema Jade and the Department of Computer Science and Engineering,</text>
+  <text x="1678" y="1149.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.3" font-weight="700" fill="#062B66" text-anchor="start">Acropolis Institute of Technology &amp; Research, Indore, for their guidance and support.</text>
+  <rect x="1616" y="1167.0" width="750" height="30" rx="9" ry="9" fill="url(#secGrad)"/>
+  <text x="1630" y="1188.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="17.5" font-weight="800" fill="#FFFFFF" text-anchor="start">14. Selected References</text>
+  <text x="1624" y="1211.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#062B66" text-anchor="start">[1]</text>
+  <text x="1650" y="1211.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12" font-weight="500" fill="#1E293B" text-anchor="start">C. Halupa and M. Henry, &quot;Using VineUp to Match Students with Alumni Industry Mentors in Engineering.&quot;</text>
+  <text x="1624" y="1228.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#062B66" text-anchor="start">[2]</text>
+  <text x="1650" y="1228.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12" font-weight="500" fill="#1E293B" text-anchor="start">A. Gupta et al., &quot;Examining the Impact of Alumni Mentoring on Student Satisfaction.&quot;</text>
+  <text x="1624" y="1246.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#062B66" text-anchor="start">[3]</text>
+  <text x="1650" y="1246.0" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12" font-weight="500" fill="#1E293B" text-anchor="start">W. Nuis, M. Segers, and S. Beausaert, &quot;Conceptualizing Mentoring in Higher Education.&quot;</text>
+  <text x="1624" y="1263.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#062B66" text-anchor="start">[4]</text>
+  <text x="1650" y="1263.5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12" font-weight="500" fill="#1E293B" text-anchor="start">A. Wenzer et al., &quot;Implementation of a Technology-Enhanced Peer Mentor Referral System.&quot;</text>
+  <rect x="22" y="1348" width="1170" height="44" rx="10" ry="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4"/>
+  <rect x="28" y="1354" width="186" height="32" rx="8" ry="8" fill="#0A459E"/>
+  <text x="121" y="1376" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="16.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">Project Members</text>
+  <text x="228" y="1376" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#0F172A" text-anchor="start">Dhanraj Singh  •  Harshwardhan Sharma  •  Bhumika Patidar</text>
+  <rect x="764" y="1354" width="88" height="32" rx="8" ry="8" fill="#0A459E"/>
+  <text x="808" y="1376" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="16.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">Guide</text>
+  <text x="868" y="1369" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15.5" font-weight="800" fill="#0F172A" text-anchor="start">Prof. Seema Jade</text>
+  <text x="868" y="1387" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="500" fill="#334155" text-anchor="start">Assistant Professor, CSE</text>
+  <text x="24" y="1422" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#062B66" text-anchor="start">Sustainable Development Goals (SDG) Mapping</text>
+  <rect x="22" y="1434" width="278" height="144" rx="16" ry="16" fill="#C5192D"/>
+  <text x="161.0" y="1476" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="24" font-weight="900" fill="#FFFFFF" text-anchor="middle">SDG 4 –</text>
+  <text x="161.0" y="1514" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF" text-anchor="middle">Quality</text>
+  <text x="161.0" y="1546" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF" text-anchor="middle">Education</text>
+  <rect x="319" y="1434" width="278" height="144" rx="16" ry="16" fill="#8F1838"/>
+  <text x="458.0" y="1476" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="24" font-weight="900" fill="#FFFFFF" text-anchor="middle">SDG 8 –</text>
+  <text x="458.0" y="1514" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF" text-anchor="middle">Decent Work and</text>
+  <text x="458.0" y="1546" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF" text-anchor="middle">Economic Growth</text>
+  <rect x="616" y="1434" width="278" height="144" rx="16" ry="16" fill="#F97316"/>
+  <text x="755.0" y="1476" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="24" font-weight="900" fill="#FFFFFF" text-anchor="middle">SDG 9 –</text>
+  <text x="755.0" y="1514" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF" text-anchor="middle">Industry, Innovation</text>
+  <text x="755.0" y="1546" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF" text-anchor="middle">and Infrastructure</text>
+  <rect x="913" y="1434" width="278" height="144" rx="16" ry="16" fill="#003A70"/>
+  <text x="1052.0" y="1476" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="24" font-weight="900" fill="#FFFFFF" text-anchor="middle">SDG 17 –</text>
+  <text x="1052.0" y="1514" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF" text-anchor="middle">Partnerships</text>
+  <text x="1052.0" y="1546" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF" text-anchor="middle">for the Goals</text>
+  <rect x="1206" y="1348" width="1172" height="230" rx="14" ry="14" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.8"/>
+  <text x="1226" y="1380" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#062B66" text-anchor="start">Program Outcomes (PO) &amp; Program Specific Outcome (PSO)</text>
+  <rect x="1224" y="1396" width="212" height="72" rx="10" ry="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="1233" y="1415" width="58" height="34" rx="8" ry="8" fill="#0D5BD9"/>
+  <text x="1262.0" y="1438" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">PO1</text>
+  <text x="1298" y="1427" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Engineering</text>
+  <text x="1298" y="1443" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Knowledge</text>
+  <rect x="1448" y="1396" width="200" height="72" rx="10" ry="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="1457" y="1415" width="58" height="34" rx="8" ry="8" fill="#0D5BD9"/>
+  <text x="1486.0" y="1438" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">PO2</text>
+  <text x="1522" y="1427" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Problem</text>
+  <text x="1522" y="1443" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Analysis</text>
+  <rect x="1660" y="1396" width="244" height="72" rx="10" ry="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="1669" y="1415" width="58" height="34" rx="8" ry="8" fill="#0D5BD9"/>
+  <text x="1698.0" y="1438" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">PO3</text>
+  <text x="1734" y="1419" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Design/</text>
+  <text x="1734" y="1435" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Development</text>
+  <text x="1734" y="1451" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">of Solutions</text>
+  <rect x="1916" y="1396" width="218" height="72" rx="10" ry="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="1925" y="1415" width="58" height="34" rx="8" ry="8" fill="#0D5BD9"/>
+  <text x="1954.0" y="1438" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">PO5</text>
+  <text x="1990" y="1427" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Engineering</text>
+  <text x="1990" y="1443" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Tool Usage</text>
+  <rect x="2146" y="1396" width="226" height="72" rx="10" ry="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="2155" y="1415" width="58" height="34" rx="8" ry="8" fill="#0D5BD9"/>
+  <text x="2184.0" y="1438" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">PO7</text>
+  <text x="2220" y="1438" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Ethics</text>
+  <rect x="1224" y="1480" width="212" height="72" rx="10" ry="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="1233" y="1499" width="58" height="34" rx="8" ry="8" fill="#0D5BD9"/>
+  <text x="1262.0" y="1522" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">PO8</text>
+  <text x="1298" y="1503" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Individual and</text>
+  <text x="1298" y="1519" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Collaborative</text>
+  <text x="1298" y="1535" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Team Work</text>
+  <rect x="1448" y="1480" width="200" height="72" rx="10" ry="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="1457" y="1499" width="58" height="34" rx="8" ry="8" fill="#0D5BD9"/>
+  <text x="1486.0" y="1522" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">PO9</text>
+  <text x="1522" y="1522" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Communication</text>
+  <rect x="1660" y="1480" width="244" height="72" rx="10" ry="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="1669" y="1499" width="66" height="34" rx="8" ry="8" fill="#0D5BD9"/>
+  <text x="1702.0" y="1522" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">PO10</text>
+  <text x="1742" y="1511" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Project Management</text>
+  <text x="1742" y="1527" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">and Finance</text>
+  <rect x="1916" y="1480" width="218" height="72" rx="10" ry="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="1925" y="1499" width="66" height="34" rx="8" ry="8" fill="#0D5BD9"/>
+  <text x="1958.0" y="1522" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">PO11</text>
+  <text x="1998" y="1511" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Life-Long</text>
+  <text x="1998" y="1527" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Learning</text>
+  <rect x="2146" y="1480" width="226" height="72" rx="10" ry="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="2155" y="1499" width="66" height="34" rx="8" ry="8" fill="#0D8B4E"/>
+  <text x="2188.0" y="1522" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">PSO2</text>
+  <text x="2228" y="1511" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Agile Software</text>
+  <text x="2228" y="1527" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Engineering Practices</text>
+</svg>

@@ -248,31 +248,38 @@ const DashboardPage = () => {
             </p>
 
             <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.25rem', flexWrap: 'wrap' }}>
-              <Link
-                to="/alumni"
-                className="btn btn-accent"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none' }}
-              >
-                <Compass size={18} />
-                <span>Browse Alumni Mentors</span>
-                <ArrowRight size={16} />
-              </Link>
+              {!isAlumni && (
+                <Link
+                  to="/alumni"
+                  className="btn btn-accent"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none' }}
+                >
+                  <Compass size={18} />
+                  <span>Browse Alumni Mentors</span>
+                  <ArrowRight size={16} />
+                </Link>
+              )}
               <Link
                 to="/profile"
-                className="btn"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  textDecoration: 'none',
-                  backgroundColor: 'rgba(255, 255, 255, 0.15)',
-                  color: '#FFFFFF',
-                  backdropFilter: 'blur(8px)',
-                  border: '1px solid rgba(255, 255, 255, 0.25)',
-                }}
+                className={isAlumni ? 'btn btn-accent' : 'btn'}
+                style={
+                  isAlumni
+                    ? { display: 'inline-flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none' }
+                    : {
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.5rem',
+                        textDecoration: 'none',
+                        backgroundColor: 'rgba(255, 255, 255, 0.15)',
+                        color: '#FFFFFF',
+                        backdropFilter: 'blur(8px)',
+                        border: '1px solid rgba(255, 255, 255, 0.25)',
+                      }
+                }
               >
                 <User size={18} />
                 <span>My Profile</span>
+                {isAlumni && <ArrowRight size={16} />}
               </Link>
             </div>
           </div>

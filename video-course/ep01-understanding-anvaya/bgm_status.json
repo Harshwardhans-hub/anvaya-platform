@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-12-07T17:15:15.243Z",
+  "enabled": true,
+  "provider": "musicgen",
+  "mode": "detached-seed-loop",
+  "path": "assets/bgm/track.wav",
+  "log": "c:\\Users\\LENOVO\\Music\\major1\\video-course\\ep01-understanding-anvaya\\assets\\bgm\\bgm-1796663636493.log",
+  "pid": 30372,
+  "target_duration_s": 45.077,
+  "seed_duration_s": 24,
+  "loop_count": 2,
+  "timeout_ms": 180000,
+  "status": "failed",
+  "ready": false,
+  "waited_ms": 10049,
+  "process_alive": false,
+  "message": "BGM renderer exited without writing assets/bgm/track.wav; see c:\\Users\\LENOVO\\Music\\major1\\video-course\\ep01-understanding-anvaya\\assets\\bgm\\bgm-1796663636493.log.",
+  "error_tail": ""
+}
