@@ -133,7 +133,7 @@ const register = async (req, res) => {
       data: {
         user: user.toSafeObject(),
         token,
-        ...(!hasSmtp && process.env.NODE_ENV !== 'production' && { devOtp: otpCode }),
+        ...(!hasSmtp && { devOtp: otpCode }),
       },
     });
   } catch (error) {
@@ -289,9 +289,9 @@ const sendOtp = async (req, res) => {
     const hasSmtp = Boolean(process.env.SMTP_HOST && process.env.SMTP_USER);
     res.status(200).json({
       success: true,
-      message: '6-digit verification OTP sent to your email',
+      message: '6-digit verification OTP generated',
       data: {
-        ...(!hasSmtp && process.env.NODE_ENV !== 'production' && { devOtp: otpCode }),
+        ...(!hasSmtp && { devOtp: otpCode }),
       },
     });
   } catch (error) {
@@ -372,9 +372,9 @@ const forgotPassword = async (req, res) => {
     const hasSmtp = Boolean(process.env.SMTP_HOST && process.env.SMTP_USER);
     res.status(200).json({
       success: true,
-      message: 'Password reset OTP sent.',
+      message: 'Password reset OTP generated.',
       data: {
-        ...(!hasSmtp && process.env.NODE_ENV !== 'production' && { devOtp: otpCode }),
+        ...(!hasSmtp && { devOtp: otpCode }),
       },
     });
   } catch (error) {

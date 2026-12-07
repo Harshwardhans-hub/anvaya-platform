@@ -286,7 +286,23 @@ const DashboardPage = () => {
           >
             <div>
               <strong>Email OTP Verification Pending:</strong> Verify your email address to activate all alerts.
-              {devOtpHint && <span style={{ marginLeft: '0.5rem', fontWeight: 700 }}>(Dev OTP: {devOtpHint})</span>}
+              {devOtpHint && (
+                <span
+                  style={{
+                    marginLeft: '0.6rem',
+                    padding: '0.18rem 0.55rem',
+                    background: '#DBEAFE',
+                    border: '1px solid #93C5FD',
+                    borderRadius: '6px',
+                    fontWeight: 800,
+                    fontFamily: 'monospace',
+                    letterSpacing: '0.12em',
+                    color: '#1D4ED8',
+                  }}
+                >
+                  OTP: {devOtpHint}
+                </span>
+              )}
             </div>
             <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
               <button
@@ -297,8 +313,14 @@ const DashboardPage = () => {
                   try {
                     setOtpBusy(true);
                     const res = await api.post('/auth/send-otp');
-                    if (res.data?.data?.devOtp) setDevOtpHint(res.data.data.devOtp);
-                    setActionAlert({ type: 'success', message: 'Verification OTP sent to your email.' });
+                    const generatedOtp = res.data?.data?.devOtp;
+                    if (generatedOtp) setDevOtpHint(generatedOtp);
+                    setActionAlert({
+                      type: 'success',
+                      message: generatedOtp
+                        ? `Your 6-digit Verification OTP is: ${generatedOtp}`
+                        : 'Verification OTP sent to your email.',
+                    });
                   } catch {
                     setActionAlert({ type: 'error', message: 'Failed to send OTP' });
                   } finally {

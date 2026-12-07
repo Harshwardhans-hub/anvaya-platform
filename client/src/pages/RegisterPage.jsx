@@ -417,13 +417,37 @@ const RegisterPage = () => {
               Verify Your Email via OTP
             </h2>
             <p style={{ color: '#64748B', fontSize: '0.875rem', marginBottom: '0.9rem' }}>
-              Enter the 6-digit OTP sent to <strong>{formData.email}</strong>.
-              {otpModal.devOtp && (
-                <span style={{ display: 'block', marginTop: '0.4rem', color: '#1D4ED8', fontWeight: 700 }}>
-                  Development OTP: {otpModal.devOtp}
-                </span>
-              )}
+              Enter the 6-digit verification OTP for <strong>{formData.email}</strong>.
             </p>
+            {otpModal.devOtp && (
+              <div
+                style={{
+                  background: '#EFF6FF',
+                  border: '1px solid #BFDBFE',
+                  borderRadius: '10px',
+                  padding: '0.7rem 0.9rem',
+                  marginBottom: '0.9rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '0.75rem',
+                }}
+              >
+                <span style={{ fontSize: '0.85rem', color: '#1E3A8A', fontWeight: 600 }}>
+                  Your Verification OTP:
+                </span>
+                <strong
+                  style={{
+                    fontSize: '1.15rem',
+                    letterSpacing: '0.2em',
+                    color: '#1D4ED8',
+                    fontFamily: 'monospace',
+                  }}
+                >
+                  {otpModal.devOtp}
+                </strong>
+              </div>
+            )}
             {otpError && (
               <div className="auth-alert auth-alert--error" style={{ marginBottom: '0.9rem' }}>
                 <span>{otpError}</span>
@@ -457,14 +481,33 @@ const RegisterPage = () => {
                   onChange={(e) => setOtpInput(e.target.value)}
                 />
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem' }}>
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={() => navigate('/dashboard')}
-                >
-                  Verify Later
-                </button>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <div style={{ display: 'flex', gap: '0.5rem' }}>
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={() => navigate('/dashboard')}
+                  >
+                    Verify Later
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    disabled={verifyingOtp}
+                    onClick={async () => {
+                      try {
+                        setOtpError('');
+                        const res = await api.post('/auth/send-otp');
+                        const nextOtp = res.data?.data?.devOtp;
+                        if (nextOtp) setOtpModal({ devOtp: nextOtp });
+                      } catch (err) {
+                        setOtpError(err.response?.data?.message || 'Could not generate OTP');
+                      }
+                    }}
+                  >
+                    Resend OTP
+                  </button>
+                </div>
                 <button type="submit" className="btn btn-primary" disabled={verifyingOtp}>
                   {verifyingOtp ? 'Verifying...' : 'Verify & Continue'}
                 </button>

@@ -393,8 +393,8 @@ const LoginPage = () => {
                     setResetStatus({
                       type: 'success',
                       message: devOtp
-                        ? `OTP sent! (Dev mode OTP: ${devOtp})`
-                        : 'If that email exists, a 6-digit OTP has been sent.',
+                        ? `Your 6-digit Reset OTP: ${devOtp}`
+                        : 'If that email exists, a 6-digit OTP has been generated.',
                     });
                   } catch (err) {
                     setResetStatus({ type: 'error', message: err.response?.data?.message || 'Error sending OTP' });
