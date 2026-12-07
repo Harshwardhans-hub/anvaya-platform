@@ -22,6 +22,12 @@ const StudentProfile = require('../models/StudentProfile');
 const AlumniProfile = require('../models/AlumniProfile');
 const MentorshipRequest = require('../models/MentorshipRequest');
 const Notification = require('../models/Notification');
+const { createCaptchaChallenge } = require('../utils/captcha');
+
+const getTestCaptcha = () => {
+  const { captchaToken, answer } = createCaptchaChallenge();
+  return { captchaToken, captchaAnswer: answer };
+};
 
 const API_BASE = 'http://localhost:5000/api';
 
@@ -105,6 +111,7 @@ async function runRegression() {
           email: studentEmail,
           password,
           role: 'student',
+          ...getTestCaptcha(),
         },
       });
       studentToken = res.data.data?.token;
@@ -124,6 +131,7 @@ async function runRegression() {
           email: alumniEmail,
           password,
           role: 'alumni',
+          ...getTestCaptcha(),
         },
       });
       alumniToken = res.data.data?.token;
@@ -142,6 +150,7 @@ async function runRegression() {
           email: studentEmail,
           password,
           role: 'student',
+          ...getTestCaptcha(),
         },
       });
       recordTest('TC-AUTH-04', 'Duplicate registration rejected with 409 Conflict', res.status === 409, `Response status: ${res.status}`);
@@ -156,6 +165,7 @@ async function runRegression() {
         body: {
           email: studentEmail,
           password,
+          ...getTestCaptcha(),
         },
       });
       const validToken = !!res.data.data?.token;
@@ -172,6 +182,7 @@ async function runRegression() {
         body: {
           email: studentEmail,
           password: 'WrongPassword999!',
+          ...getTestCaptcha(),
         },
       });
       recordTest('TC-AUTH-06', 'Login with invalid password rejected with 401', res.status === 401, `Message: ${res.data?.message}`);

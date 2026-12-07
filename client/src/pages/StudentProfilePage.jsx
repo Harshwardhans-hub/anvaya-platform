@@ -16,10 +16,13 @@ import {
   MapPin,
   Calendar,
   Building,
+  Upload,
+  FileText,
+  Camera,
 } from 'lucide-react';
 import AppNavbar from '../components/AppNavbar';
 import { useAuth } from '../context/AuthContext';
-import api from '../services/api';
+import api, { getAssetUrl } from '../services/api';
 import './StudentProfilePage.css';
 
 /**
@@ -32,18 +35,23 @@ import './StudentProfilePage.css';
  * 4. Updates profile via PUT /api/profile/me with optimistic UI feedback.
  */
 const StudentProfilePage = () => {
-  const { user } = useAuth();
+  const { user, refreshUser } = useAuth();
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [uploadingFile, setUploadingFile] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [alert, setAlert] = useState(null); // { type: 'success' | 'error', message: '' }
 
   // Form state
   const [formData, setFormData] = useState({
     name: '',
+    rollNo: '',
+    department: '',
     branch: '',
     academicYear: '1st Year',
+    gender: '',
+    dob: '',
     skills: '',
     interests: '',
     bio: '',
@@ -72,8 +80,12 @@ const StudentProfilePage = () => {
 
         setFormData({
           name: u.name || '',
+          rollNo: p.rollNo || '',
+          department: p.department || 'Computer Science and Engineering',
           branch: p.branch || '',
           academicYear: p.academicYear || '1st Year',
+          gender: p.gender || '',
+          dob: p.dob || '',
           skills: Array.isArray(p.skills) ? p.skills.join(', ') : '',
           interests: Array.isArray(p.interests) ? p.interests.join(', ') : '',
           bio: p.bio || '',
@@ -118,6 +130,7 @@ const StudentProfilePage = () => {
       const res = await api.put('/profile/me', formData);
       if (res.data.success) {
         setProfile(res.data.data.profile);
+        await refreshUser();
         setIsEditing(false);
         setAlert({
           type: 'success',
@@ -134,7 +147,51 @@ const StudentProfilePage = () => {
     }
   };
 
+  const handleResumeUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      setUploadingFile(true);
+      const fd = new FormData();
+      fd.append('resume', file);
+      const res = await api.post('/profile/upload-resume', fd, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      if (res.data.success) {
+        setProfile((prev) => ({ ...(prev || {}), resumeUrl: res.data.data.resumeUrl }));
+        setAlert({ type: 'success', message: 'Resume uploaded successfully!' });
+      }
+    } catch (err) {
+      setAlert({ type: 'error', message: err.response?.data?.message || 'Resume upload failed' });
+    } finally {
+      setUploadingFile(false);
+    }
+  };
+
+  const handleAvatarUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      setUploadingFile(true);
+      const fd = new FormData();
+      fd.append('avatar', file);
+      const res = await api.post('/profile/upload-avatar', fd, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      if (res.data.success) {
+        await refreshUser();
+        setAlert({ type: 'success', message: 'Profile photo updated!' });
+      }
+    } catch (err) {
+      setAlert({ type: 'error', message: err.response?.data?.message || 'Photo upload failed' });
+    } finally {
+      setUploadingFile(false);
+    }
+  };
+
   const isAlumni = user?.role === 'alumni';
+  const isAdmin = user?.role === 'admin';
+  const isStudent = user?.role === 'student';
   const initials = user?.name ? user.name.charAt(0).toUpperCase() : 'U';
 
   if (loading) {
@@ -165,7 +222,45 @@ const StudentProfilePage = () => {
         {/* ── Header Card ── */}
         <section className="profile-header-card">
           <div className="profile-header-card__left">
-            <div className="profile-avatar-large">{initials}</div>
+            <div style={{ position: 'relative' }}>
+              {user?.avatar ? (
+                <img
+                  src={getAssetUrl(user.avatar)}
+                  alt={user.name}
+                  className="profile-avatar-large"
+                  style={{ objectFit: 'cover' }}
+                />
+              ) : (
+                <div className="profile-avatar-large">{initials}</div>
+              )}
+              <label
+                title="Upload profile photo"
+                style={{
+                  position: 'absolute',
+                  bottom: 0,
+                  right: 0,
+                  width: '28px',
+                  height: '28px',
+                  borderRadius: '50%',
+                  background: '#1D4ED8',
+                  color: '#FFFFFF',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  border: '2px solid #FFFFFF',
+                }}
+              >
+                <Camera size={14} />
+                <input
+                  type="file"
+                  accept="image/*"
+                  style={{ display: 'none' }}
+                  onChange={handleAvatarUpload}
+                  disabled={uploadingFile}
+                />
+              </label>
+            </div>
             <div className="profile-header-info">
               <h1 className="profile-header-name">{user?.name}</h1>
               <div className="profile-header-meta">
@@ -174,17 +269,17 @@ const StudentProfilePage = () => {
                     isAlumni ? 'alumni' : 'student'
                   }`}
                 >
-                  {isAlumni ? 'Alumni Mentor' : 'Student'}
+                  {isAlumni ? 'Alumni Mentor' : isAdmin ? 'Department Admin' : 'Student'}
                 </span>
                 <span>•</span>
                 <span>{user?.email}</span>
-                {profile?.branch && (
+                {profile?.branch && !isAdmin && (
                   <>
                     <span>•</span>
                     <span>{profile.branch}</span>
                   </>
                 )}
-                {profile?.academicYear && !isAlumni && (
+                {profile?.academicYear && isStudent && (
                   <>
                     <span>•</span>
                     <span>{profile.academicYear}</span>
@@ -241,9 +336,87 @@ const StudentProfilePage = () => {
               />
             </div>
 
+            {/* Admin Specific Fields */}
+            {isAdmin && (
+              <div className="form-group" style={{ marginBottom: '1.25rem' }}>
+                <label className="form-label" htmlFor="edit-admin-bio">Role / Department Bio</label>
+                <textarea
+                  id="edit-admin-bio"
+                  name="bio"
+                  rows={4}
+                  className="form-input"
+                  placeholder="Describe your departmental coordinator responsibilities..."
+                  value={formData.bio}
+                  onChange={handleChange}
+                  disabled={saving}
+                />
+              </div>
+            )}
+
             {/* Student Specific Fields */}
-            {!isAlumni && (
+            {isStudent && (
               <>
+                <div className="form-grid-2">
+                  <div className="form-group">
+                    <label className="form-label" htmlFor="edit-rollno">University Roll Number</label>
+                    <input
+                      id="edit-rollno"
+                      type="text"
+                      name="rollNo"
+                      className="form-input"
+                      placeholder="e.g. 0827RL231033"
+                      value={formData.rollNo}
+                      onChange={handleChange}
+                      disabled={saving}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label" htmlFor="edit-dept">Department</label>
+                    <input
+                      id="edit-dept"
+                      type="text"
+                      name="department"
+                      className="form-input"
+                      placeholder="e.g. Computer Science and Engineering"
+                      value={formData.department}
+                      onChange={handleChange}
+                      disabled={saving}
+                    />
+                  </div>
+                </div>
+
+                <div className="form-grid-2">
+                  <div className="form-group">
+                    <label className="form-label" htmlFor="edit-gender">Gender</label>
+                    <select
+                      id="edit-gender"
+                      name="gender"
+                      className="form-input"
+                      value={formData.gender}
+                      onChange={handleChange}
+                      disabled={saving}
+                    >
+                      <option value="">Select gender</option>
+                      <option value="Male">Male</option>
+                      <option value="Female">Female</option>
+                      <option value="Other">Other</option>
+                      <option value="Prefer not to say">Prefer not to say</option>
+                    </select>
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label" htmlFor="edit-dob">Date of Birth</label>
+                    <input
+                      id="edit-dob"
+                      type="date"
+                      name="dob"
+                      className="form-input"
+                      value={formData.dob}
+                      onChange={handleChange}
+                      disabled={saving}
+                    />
+                  </div>
+                </div>
+
                 <div className="form-grid-2">
                   <div className="form-group">
                     <label className="form-label" htmlFor="edit-branch">Academic Branch / Major</label>
@@ -377,6 +550,35 @@ const StudentProfilePage = () => {
             {/* Alumni Specific Fields */}
             {isAlumni && (
               <>
+                <div className="form-grid-2">
+                  <div className="form-group">
+                    <label className="form-label" htmlFor="edit-alm-branch">Department / Branch</label>
+                    <input
+                      id="edit-alm-branch"
+                      type="text"
+                      name="branch"
+                      className="form-input"
+                      placeholder="e.g. CSE"
+                      value={formData.branch}
+                      onChange={handleChange}
+                      disabled={saving}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label" htmlFor="edit-alm-location">Location</label>
+                    <input
+                      id="edit-alm-location"
+                      type="text"
+                      name="location"
+                      className="form-input"
+                      placeholder="e.g. Bengaluru, Karnataka"
+                      value={formData.location}
+                      onChange={handleChange}
+                      disabled={saving}
+                    />
+                  </div>
+                </div>
+
                 <div className="form-grid-2">
                   <div className="form-group">
                     <label className="form-label" htmlFor="edit-company">Current Company</label>
@@ -533,11 +735,30 @@ const StudentProfilePage = () => {
               <div className="profile-card__header">
                 {isAlumni ? <Building size={20} className="profile-card__icon" /> : <GraduationCap size={20} className="profile-card__icon" />}
                 <h2 className="profile-card__title">
-                  {isAlumni ? 'Professional Experience' : 'Academic Details'}
+                  {isAlumni ? 'Professional Experience' : isAdmin ? 'Administrative Role' : 'Academic Details'}
                 </h2>
               </div>
               <div className="profile-card__content">
-                {isAlumni ? (
+                {isAdmin ? (
+                  <>
+                    <div className="profile-info-row">
+                      <span className="profile-info-label">Role</span>
+                      <span className="profile-info-value">Department Administrator</span>
+                    </div>
+                    <div className="profile-info-row">
+                      <span className="profile-info-label">Department</span>
+                      <span className="profile-info-value">Technical Education Department</span>
+                    </div>
+                    <div className="profile-info-row">
+                      <span className="profile-info-label">Permissions</span>
+                      <span className="profile-info-value">User Verification, Moderation, AI Audit</span>
+                    </div>
+                    <div className="profile-info-row">
+                      <span className="profile-info-label">Account Status</span>
+                      <span className="profile-info-value" style={{ color: '#16A34A' }}>Verified Admin</span>
+                    </div>
+                  </>
+                ) : isAlumni ? (
                   <>
                     <div className="profile-info-row">
                       <span className="profile-info-label">Company</span>
@@ -559,23 +780,40 @@ const StudentProfilePage = () => {
                 ) : (
                   <>
                     <div className="profile-info-row">
+                      <span className="profile-info-label">Roll Number</span>
+                      <span className="profile-info-value">{profile?.rollNo || 'Not specified'}</span>
+                    </div>
+                    <div className="profile-info-row">
                       <span className="profile-info-label">Department / Branch</span>
-                      <span className="profile-info-value">{profile?.branch || 'Not specified'}</span>
+                      <span className="profile-info-value">
+                        {profile?.department ? `${profile.department}${profile?.branch ? ` (${profile.branch})` : ''}` : profile?.branch || 'Not specified'}
+                      </span>
                     </div>
                     <div className="profile-info-row">
                       <span className="profile-info-label">Academic Year</span>
                       <span className="profile-info-value">{profile?.academicYear || '1st Year'}</span>
                     </div>
+                    {(profile?.gender || profile?.dob) && (
+                      <div className="profile-info-row">
+                        <span className="profile-info-label">Personal Info</span>
+                        <span className="profile-info-value">
+                          {[profile?.gender, profile?.dob].filter(Boolean).join(' • ')}
+                        </span>
+                      </div>
+                    )}
                     <div className="profile-info-row">
                       <span className="profile-info-label">Account Status</span>
-                      <span className="profile-info-value" style={{ color: '#16A34A' }}>Verified Active</span>
+                      <span className="profile-info-value" style={{ color: user?.emailVerified ? '#16A34A' : '#D97706' }}>
+                        {user?.emailVerified ? 'Verified Active' : 'Email OTP Pending'}
+                      </span>
                     </div>
                   </>
                 )}
               </div>
             </div>
 
-            {/* Card 3: Skills */}
+            {/* Card 3: Skills (Students & Alumni only) */}
+            {!isAdmin && (
             <div className="profile-card">
               <div className="profile-card__header">
                 <Code2 size={20} className="profile-card__icon" />
@@ -597,8 +835,10 @@ const StudentProfilePage = () => {
                 )}
               </div>
             </div>
+            )}
 
-            {/* Card 4: Interests or Expertise */}
+            {/* Card 4: Interests or Expertise (Students & Alumni only) */}
+            {!isAdmin && (
             <div className="profile-card">
               <div className="profile-card__header">
                 <BookOpen size={20} className="profile-card__icon" />
@@ -634,9 +874,10 @@ const StudentProfilePage = () => {
                 )}
               </div>
             </div>
+            )}
 
             {/* Card 5: Career Aspirations */}
-            {!isAlumni && (
+            {isStudent && (
               <div className="profile-card">
                 <div className="profile-card__header">
                   <Target size={20} className="profile-card__icon" />
@@ -654,49 +895,71 @@ const StudentProfilePage = () => {
               </div>
             )}
 
-            {/* Card 6: Links */}
-            {(profile?.githubUrl || profile?.linkedinUrl || profile?.portfolioUrl) && (
-              <div className="profile-card profile-card--full">
-                <div className="profile-card__header">
-                  <ExternalLink size={20} className="profile-card__icon" />
-                  <h2 className="profile-card__title">Links & Portfolio</h2>
-                </div>
-                <div className="profile-links-row">
-                  {profile.githubUrl && (
-                    <a
-                      href={profile.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="profile-link-btn"
-                    >
-                      <Code2 size={16} />
-                      <span>GitHub</span>
-                    </a>
-                  )}
-                  {profile.linkedinUrl && (
-                    <a
-                      href={profile.linkedinUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="profile-link-btn"
-                    >
-                      <Briefcase size={16} />
-                      <span>LinkedIn</span>
-                    </a>
-                  )}
-                  {profile.portfolioUrl && (
-                    <a
-                      href={profile.portfolioUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="profile-link-btn"
-                    >
-                      <ExternalLink size={16} />
-                      <span>Portfolio</span>
-                    </a>
-                  )}
-                </div>
+            {/* Card 6: Resume & Links */}
+            {!isAdmin && (
+            <div className="profile-card profile-card--full">
+              <div className="profile-card__header">
+                <FileText size={20} className="profile-card__icon" />
+                <h2 className="profile-card__title">Resume &amp; Portfolio Links</h2>
               </div>
+              <div className="profile-links-row" style={{ alignItems: 'center', flexWrap: 'wrap' }}>
+                {profile?.resumeUrl && (
+                  <a
+                    href={getAssetUrl(profile.resumeUrl)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="profile-link-btn"
+                  >
+                    <FileText size={16} />
+                    <span>View Uploaded Resume</span>
+                  </a>
+                )}
+                <label className="profile-link-btn" style={{ cursor: 'pointer' }}>
+                  <Upload size={16} />
+                  <span>{uploadingFile ? 'Uploading...' : profile?.resumeUrl ? 'Replace Resume (PDF/DOC)' : 'Upload Resume (PDF/DOC)'}</span>
+                  <input
+                    type="file"
+                    accept=".pdf,.doc,.docx"
+                    style={{ display: 'none' }}
+                    onChange={handleResumeUpload}
+                    disabled={uploadingFile}
+                  />
+                </label>
+                {profile?.githubUrl && (
+                  <a
+                    href={profile.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="profile-link-btn"
+                  >
+                    <Code2 size={16} />
+                    <span>GitHub</span>
+                  </a>
+                )}
+                {profile?.linkedinUrl && (
+                  <a
+                    href={profile.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="profile-link-btn"
+                  >
+                    <Briefcase size={16} />
+                    <span>LinkedIn</span>
+                  </a>
+                )}
+                {profile?.portfolioUrl && (
+                  <a
+                    href={profile.portfolioUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="profile-link-btn"
+                  >
+                    <ExternalLink size={16} />
+                    <span>Portfolio</span>
+                  </a>
+                )}
+              </div>
+            </div>
             )}
           </div>
         )}

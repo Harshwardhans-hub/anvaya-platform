@@ -14,18 +14,33 @@ import axios from 'axios';
  *            token, and the response interceptor handles auth errors globally."
  */
 
+const API_BASE_URL = (import.meta.env.VITE_API_URL || '/api').replace(/\/+$/, '');
+const BACKEND_ORIGIN = API_BASE_URL.startsWith('http')
+  ? API_BASE_URL.replace(/\/api$/, '')
+  : '';
+
+export const getAssetUrl = (assetPath) => {
+  if (!assetPath) return '';
+  if (/^https?:\/\//i.test(assetPath)) return assetPath;
+  if (assetPath.startsWith('/uploads/') && BACKEND_ORIGIN) {
+    return `${BACKEND_ORIGIN}${assetPath}`;
+  }
+  return assetPath;
+};
+
 const api = axios.create({
-  baseURL: '/api', // Vite proxy forwards this to http://localhost:5000/api
+  baseURL: API_BASE_URL, // Uses VITE_API_URL in production or Vite proxy '/api' locally
   headers: {
     'Content-Type': 'application/json',
   },
 });
 
 // ──── Request Interceptor ────
-// Before every request, attach the JWT token from localStorage (if it exists).
+// Before every request, attach the JWT token from localStorage/sessionStorage (if it exists).
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('anvaya_token');
+    const token =
+      localStorage.getItem('anvaya_token') || sessionStorage.getItem('anvaya_token');
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -41,6 +56,7 @@ api.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       localStorage.removeItem('anvaya_token');
+      sessionStorage.removeItem('anvaya_token');
       // Only redirect if not already on the login page
       if (window.location.pathname !== '/login') {
         window.location.href = '/login';

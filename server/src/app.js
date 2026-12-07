@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
+const path = require('path');
 
 // Import route files
 const healthRoutes = require('./routes/health.routes');
@@ -10,6 +11,11 @@ const profileRoutes = require('./routes/profile.routes');
 const mentorshipRoutes = require('./routes/mentorship.routes');
 const notificationRoutes = require('./routes/notification.routes');
 const recommendationRoutes = require('./routes/recommendation.routes');
+const opportunityRoutes = require('./routes/opportunity.routes');
+const eventRoutes = require('./routes/event.routes');
+const resourceRoutes = require('./routes/resource.routes');
+const messageRoutes = require('./routes/message.routes');
+const adminRoutes = require('./routes/admin.routes');
 
 /**
  * app.js — Configures the Express application.
@@ -30,14 +36,27 @@ const recommendationRoutes = require('./routes/recommendation.routes');
 const app = express();
 
 // ──── Security & Utility Middleware ────
-app.use(helmet());                      // Security headers
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } })); // Security headers
+const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+  .split(',')
+  .map((o) => o.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173',
+  origin: (origin, callback) => {
+    if (!origin) return callback(null, true);
+    const clean = origin.replace(/\/+$/, '');
+    if (allowedOrigins.includes(clean)) return callback(null, true);
+    return callback(new Error(`CORS blocked origin: ${origin}`));
+  },
   credentials: true,                    // Allow cookies/auth headers
 }));
 app.use(morgan('dev'));                  // Request logging
 app.use(express.json({ limit: '10mb' })); // Parse JSON bodies
 app.use(express.urlencoded({ extended: true })); // Parse URL-encoded bodies
+
+// Serve uploaded files (resumes, profile photos, educational PDFs/videos)
+app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 
 // ──── API Routes ────
 app.use('/api/health', healthRoutes);
@@ -46,6 +65,11 @@ app.use('/api/profile', profileRoutes);
 app.use('/api/mentorship', mentorshipRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/recommendations', recommendationRoutes);
+app.use('/api/opportunities', opportunityRoutes);
+app.use('/api/events', eventRoutes);
+app.use('/api/resources', resourceRoutes);
+app.use('/api/messages', messageRoutes);
+app.use('/api/admin', adminRoutes);
 
 // ──── 404 Handler — catches requests to undefined routes ────
 app.use((req, res) => {

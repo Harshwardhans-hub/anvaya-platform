@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import {
   Search,
   Users,
@@ -9,7 +9,6 @@ import {
   Sparkles,
   ChevronLeft,
   ChevronRight,
-  Filter,
   RotateCcw,
   MessageSquare,
   CheckCircle2,
@@ -18,8 +17,12 @@ import {
   Briefcase,
   Send,
   Database,
+  Eye,
+  ShieldCheck,
+  ExternalLink,
 } from 'lucide-react';
 import AppNavbar from '../components/AppNavbar';
+import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
 import './AlumniDirectoryPage.css';
 
@@ -33,12 +36,16 @@ import './AlumniDirectoryPage.css';
  * 4. Includes interactive mentorship request modal and safe demo seeder trigger.
  */
 const AlumniDirectoryPage = () => {
+  const { user } = useAuth();
+  const isStudent = user?.role === 'student';
+  const navigate = useNavigate();
   const location = useLocation();
   // alumni user ID passed from the dashboard recommendation "Connect" button
   const highlightUserId = location.state?.highlightAlumniUserId ?? null;
   // ref so we can scroll the highlighted card into view
   const highlightCardRef = useRef(null);
   const [alumni, setAlumni] = useState([]);
+  const [matchScores, setMatchScores] = useState({});
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -49,6 +56,9 @@ const AlumniDirectoryPage = () => {
     companies: [],
     skills: [],
     graduationYears: [],
+    locations: [],
+    expertise: [],
+    branches: [],
   });
 
   // Current active filter state
@@ -56,11 +66,18 @@ const AlumniDirectoryPage = () => {
   const [selectedCompany, setSelectedCompany] = useState('');
   const [selectedSkill, setSelectedSkill] = useState('');
   const [selectedYear, setSelectedYear] = useState('');
+  const [selectedBranch, setSelectedBranch] = useState('');
+  const [selectedLocation, setSelectedLocation] = useState('');
+  const [selectedDomain, setSelectedDomain] = useState('');
+  const [availableOnly, setAvailableOnly] = useState('');
+  const [sortBy, setSortBy] = useState('newest');
 
-  // Mentorship Modal state
+  // Detail & Mentorship Modal state
+  const [profileModalAlumni, setProfileModalAlumni] = useState(null);
   const [selectedAlumni, setSelectedAlumni] = useState(null);
   const [requestTopic, setRequestTopic] = useState('Career Guidance & Placement Prep');
   const [requestMessage, setRequestMessage] = useState('');
+  const [preferredMode, setPreferredMode] = useState('Video Call');
   const [submitting, setSubmitting] = useState(false);
   const [requestError, setRequestError] = useState(null);
   const [requestSent, setRequestSent] = useState(false);
@@ -79,6 +96,11 @@ const AlumniDirectoryPage = () => {
       if (selectedCompany) params.append('company', selectedCompany);
       if (selectedSkill) params.append('skill', selectedSkill);
       if (selectedYear) params.append('graduationYear', selectedYear);
+      if (selectedBranch) params.append('branch', selectedBranch);
+      if (selectedLocation) params.append('location', selectedLocation);
+      if (selectedDomain) params.append('expertise', selectedDomain);
+      if (availableOnly) params.append('available', availableOnly);
+      if (sortBy && sortBy !== 'relevance') params.append('sort', sortBy);
 
       const res = await api.get(`/profile/alumni?${params.toString()}`);
       if (res.data.success) {
@@ -92,6 +114,9 @@ const AlumniDirectoryPage = () => {
             companies: res.data.filters.companies || [],
             skills: res.data.filters.skills || [],
             graduationYears: res.data.filters.graduationYears || [],
+            locations: res.data.filters.locations || [],
+            expertise: res.data.filters.expertise || [],
+            branches: res.data.filters.branches || [],
           });
         }
       }
@@ -100,11 +125,39 @@ const AlumniDirectoryPage = () => {
     } finally {
       setLoading(false);
     }
-  }, [page, searchTerm, selectedCompany, selectedSkill, selectedYear]);
+  }, [
+    page,
+    searchTerm,
+    selectedCompany,
+    selectedSkill,
+    selectedYear,
+    selectedBranch,
+    selectedLocation,
+    selectedDomain,
+    availableOnly,
+    sortBy,
+  ]);
 
   useEffect(() => {
     fetchAlumni();
   }, [fetchAlumni]);
+
+  // Fetch AI match score percentages for student cards (Report Fig 4-2)
+  useEffect(() => {
+    if (user?.role !== 'student') return;
+    api
+      .get('/recommendations/alumni?limit=20')
+      .then((res) => {
+        if (res.data?.success) {
+          const map = {};
+          for (const rec of res.data.data || []) {
+            map[String(rec._id)] = rec.score;
+          }
+          setMatchScores(map);
+        }
+      })
+      .catch(() => {});
+  }, [user?.role]);
 
   // When the alumni list is loaded AND we have a highlightUserId from the
   // dashboard recommendation, auto-open the mentorship modal for that alumni
@@ -134,6 +187,11 @@ const AlumniDirectoryPage = () => {
     setSelectedCompany('');
     setSelectedSkill('');
     setSelectedYear('');
+    setSelectedBranch('');
+    setSelectedLocation('');
+    setSelectedDomain('');
+    setAvailableOnly('');
+    setSortBy('newest');
     setPage(1);
   };
 
@@ -157,7 +215,16 @@ const AlumniDirectoryPage = () => {
     searchTerm !== '' ||
     selectedCompany !== '' ||
     selectedSkill !== '' ||
-    selectedYear !== '';
+    selectedYear !== '' ||
+    selectedBranch !== '' ||
+    selectedLocation !== '' ||
+    selectedDomain !== '' ||
+    availableOnly !== '';
+
+  const displayedAlumni =
+    sortBy === 'relevance'
+      ? [...alumni].sort((a, b) => (matchScores[String(b._id)] || 0) - (matchScores[String(a._id)] || 0))
+      : alumni;
 
   return (
     <div className="alumni-page">
@@ -259,6 +326,80 @@ const AlumniDirectoryPage = () => {
                 </option>
               ))}
             </select>
+
+            {/* Filter: Domain / Expertise */}
+            <select
+              className="alumni-select"
+              value={selectedDomain}
+              onChange={(e) => {
+                setSelectedDomain(e.target.value);
+                setPage(1);
+              }}
+            >
+              <option value="">All Domains</option>
+              {filterOptions.expertise.map((exp) => (
+                <option key={exp} value={exp}>
+                  {exp}
+                </option>
+              ))}
+            </select>
+
+            {/* Filter: Location */}
+            <select
+              className="alumni-select"
+              value={selectedLocation}
+              onChange={(e) => {
+                setSelectedLocation(e.target.value);
+                setPage(1);
+              }}
+            >
+              <option value="">All Locations</option>
+              {filterOptions.locations.map((loc) => (
+                <option key={loc} value={loc}>
+                  {loc}
+                </option>
+              ))}
+            </select>
+
+            {/* Filter: Branch */}
+            <select
+              className="alumni-select"
+              value={selectedBranch}
+              onChange={(e) => {
+                setSelectedBranch(e.target.value);
+                setPage(1);
+              }}
+            >
+              <option value="">All Branches</option>
+              {filterOptions.branches.map((br) => (
+                <option key={br} value={br}>
+                  {br}
+                </option>
+              ))}
+            </select>
+
+            {/* Filter: Availability & Sort */}
+            <select
+              className="alumni-select"
+              value={availableOnly}
+              onChange={(e) => {
+                setAvailableOnly(e.target.value);
+                setPage(1);
+              }}
+            >
+              <option value="">All Availability</option>
+              <option value="true">Available for Mentorship</option>
+            </select>
+
+            <select
+              className="alumni-select"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+            >
+              <option value="newest">Sort: Latest Batch</option>
+              <option value="relevance">Sort: Match Relevance</option>
+              <option value="experience">Sort: Experience</option>
+            </select>
           </div>
         </section>
 
@@ -339,10 +480,11 @@ const AlumniDirectoryPage = () => {
           /* ── Alumni Cards Grid ── */
           <>
             <div className="alumni-grid">
-              {alumni.map((item) => {
+              {displayedAlumni.map((item) => {
                 const initials = item.user?.name
                   ? item.user.name.charAt(0).toUpperCase()
                   : 'A';
+                const matchScore = matchScores[String(item._id)];
                 const isHighlighted =
                   highlightUserId &&
                   (String(item.user?._id) === String(highlightUserId) || String(item._id) === String(highlightUserId));
@@ -357,8 +499,31 @@ const AlumniDirectoryPage = () => {
                       {/* Card Header: Avatar + Name + Company */}
                       <div className="alumni-card__header">
                         <div className="alumni-card__avatar">{initials}</div>
-                        <div className="alumni-card__user-info">
-                          <h2 className="alumni-card__name">{item.user?.name}</h2>
+                        <div className="alumni-card__user-info" style={{ flex: 1 }}>
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
+                            <h2 className="alumni-card__name" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                              <span>{item.user?.name}</span>
+                              {item.user?.isVerified && (
+                                <ShieldCheck size={15} color="#059669" title="Verified Alumni" />
+                              )}
+                            </h2>
+                            {typeof matchScore === 'number' && matchScore > 0 && (
+                              <span
+                                style={{
+                                  background: '#ECFDF5',
+                                  color: '#047857',
+                                  border: '1px solid #A7F3D0',
+                                  fontSize: '0.72rem',
+                                  fontWeight: 700,
+                                  padding: '0.18rem 0.55rem',
+                                  borderRadius: '9999px',
+                                  whiteSpace: 'nowrap',
+                                }}
+                              >
+                                {matchScore}% Match
+                              </span>
+                            )}
+                          </div>
                           <div className="alumni-card__designation">
                             <Briefcase size={14} />
                             <span>{item.designation}</span>
@@ -429,20 +594,31 @@ const AlumniDirectoryPage = () => {
                       )}
                     </div>
 
-                    {/* Card Footer: Action button */}
-                    <div className="alumni-card__footer">
+                    {/* Card Footer: Action buttons */}
+                    <div className="alumni-card__footer" style={{ display: 'flex', gap: '0.5rem' }}>
                       <button
                         type="button"
-                        className="btn-connect"
-                        onClick={() => {
-                          setSelectedAlumni(item);
-                          setRequestMessage('');
-                          setRequestSent(false);
-                        }}
+                        className="btn btn-secondary btn-sm"
+                        onClick={() => setProfileModalAlumni(item)}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', whiteSpace: 'nowrap' }}
                       >
-                        <MessageSquare size={16} />
-                        <span>Request Mentorship</span>
+                        <Eye size={15} />
+                        <span>View Profile</span>
                       </button>
+                      {isStudent && (
+                        <button
+                          type="button"
+                          className="btn-connect"
+                          onClick={() => {
+                            setSelectedAlumni(item);
+                            setRequestMessage('');
+                            setRequestSent(false);
+                          }}
+                        >
+                          <MessageSquare size={16} />
+                          <span>Request Mentorship</span>
+                        </button>
+                      )}
                     </div>
                   </div>
                 );
@@ -581,6 +757,7 @@ const AlumniDirectoryPage = () => {
                         alumniId: selectedAlumni.user._id,
                         topic: requestTopic,
                         message: requestMessage,
+                        preferredMode,
                       });
                       if (res.data.success) {
                         setRequestSent(true);
@@ -609,6 +786,24 @@ const AlumniDirectoryPage = () => {
                       required
                       disabled={submitting}
                     />
+                  </div>
+
+                  <div className="form-group" style={{ marginBottom: '1rem' }}>
+                    <label className="form-label" htmlFor="mentor-mode">
+                      Preferred Mentorship Mode
+                    </label>
+                    <select
+                      id="mentor-mode"
+                      className="form-input"
+                      value={preferredMode}
+                      onChange={(e) => setPreferredMode(e.target.value)}
+                      disabled={submitting}
+                    >
+                      <option value="Video Call">Video Call</option>
+                      <option value="Chat">Chat</option>
+                      <option value="In-Person">In-Person</option>
+                      <option value="Flexible">Flexible</option>
+                    </select>
                   </div>
 
                   <div className="form-group" style={{ marginBottom: '1.25rem' }}>
@@ -661,6 +856,107 @@ const AlumniDirectoryPage = () => {
                 </form>
               </div>
             )}
+          </div>
+        </div>
+      )}
+
+      {/* ── Full Alumni Profile Modal (TP-08) ── */}
+      {profileModalAlumni && (
+        <div className="modal-overlay" onClick={() => setProfileModalAlumni(null)}>
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="modal-close-btn"
+              onClick={() => setProfileModalAlumni(null)}
+              aria-label="Close profile modal"
+            >
+              <X size={20} />
+            </button>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginBottom: '1rem' }}>
+              <div className="alumni-card__avatar" style={{ width: '52px', height: '52px', fontSize: '1.25rem' }}>
+                {profileModalAlumni.user?.name?.charAt(0).toUpperCase()}
+              </div>
+              <div>
+                <h2 style={{ fontSize: '1.3rem', fontWeight: 800, margin: 0, display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <span>{profileModalAlumni.user?.name}</span>
+                  {profileModalAlumni.user?.isVerified && <ShieldCheck size={16} color="#059669" />}
+                </h2>
+                <p style={{ margin: 0, color: '#475569', fontSize: '0.9rem' }}>
+                  {profileModalAlumni.designation} @ {profileModalAlumni.company}
+                </p>
+                <p style={{ margin: 0, color: '#64748B', fontSize: '0.8rem' }}>
+                  Class of {profileModalAlumni.graduationYear} • {profileModalAlumni.experience || 1}+ yrs experience
+                  {profileModalAlumni.location ? ` • ${profileModalAlumni.location}` : ''}
+                </p>
+              </div>
+            </div>
+
+            <p style={{ fontSize: '0.92rem', color: '#334155', lineHeight: 1.6, marginBottom: '1rem' }}>
+              {profileModalAlumni.bio || 'Experienced engineering alumnus open for student guidance.'}
+            </p>
+
+            {profileModalAlumni.skills?.length > 0 && (
+              <div style={{ marginBottom: '0.9rem' }}>
+                <div className="alumni-card__section-label">Technical Skills</div>
+                <div className="alumni-card__skills">
+                  {profileModalAlumni.skills.map((s, idx) => (
+                    <span key={idx} className="skill-tag-small">{s}</span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {profileModalAlumni.expertise?.length > 0 && (
+              <div style={{ marginBottom: '1.1rem' }}>
+                <div className="alumni-card__section-label">Mentorship Expertise</div>
+                <div className="alumni-card__expertise">
+                  {profileModalAlumni.expertise.map((e, idx) => (
+                    <span key={idx} className="expertise-tag-small">{e}</span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', justifyContent: 'flex-end', paddingTop: '0.75rem', borderTop: '1px solid #E2E8F0' }}>
+              {profileModalAlumni.linkedinUrl && (
+                <a
+                  href={profileModalAlumni.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary btn-sm"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', textDecoration: 'none' }}
+                >
+                  <ExternalLink size={14} />
+                  <span>LinkedIn</span>
+                </a>
+              )}
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => {
+                  const partnerId = profileModalAlumni.user?._id;
+                  setProfileModalAlumni(null);
+                  navigate('/messages', { state: { partnerId } });
+                }}
+              >
+                Message
+              </button>
+              {isStudent && (
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  onClick={() => {
+                    const target = profileModalAlumni;
+                    setProfileModalAlumni(null);
+                    setSelectedAlumni(target);
+                    setRequestMessage('');
+                    setRequestSent(false);
+                  }}
+                >
+                  Request Mentorship
+                </button>
+              )}
+            </div>
           </div>
         </div>
       )}

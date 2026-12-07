@@ -27,7 +27,8 @@ export const AuthProvider = ({ children }) => {
 
   // ──── Check if user is already logged in (on app mount) ────
   const loadUser = useCallback(async () => {
-    const token = localStorage.getItem('anvaya_token');
+    const token =
+      localStorage.getItem('anvaya_token') || sessionStorage.getItem('anvaya_token');
     if (!token) {
       setLoading(false);
       return;
@@ -41,6 +42,7 @@ export const AuthProvider = ({ children }) => {
     } catch {
       // Token is invalid or expired — clear it
       localStorage.removeItem('anvaya_token');
+      sessionStorage.removeItem('anvaya_token');
       setUser(null);
     } finally {
       setLoading(false);
@@ -52,7 +54,7 @@ export const AuthProvider = ({ children }) => {
   }, [loadUser]);
 
   // ──── Register ────
-  const register = async (name, email, password, role) => {
+  const register = async (name, email, password, role, captchaToken, captchaAnswer) => {
     setError(null);
     try {
       const response = await api.post('/auth/register', {
@@ -60,13 +62,15 @@ export const AuthProvider = ({ children }) => {
         email,
         password,
         role,
+        captchaToken,
+        captchaAnswer,
       });
 
       if (response.data.success) {
-        const { user: userData, token } = response.data.data;
+        const { user: userData, token, devOtp } = response.data.data;
         localStorage.setItem('anvaya_token', token);
         setUser(userData);
-        return { success: true };
+        return { success: true, devOtp };
       }
     } catch (err) {
       const message =
@@ -77,14 +81,26 @@ export const AuthProvider = ({ children }) => {
   };
 
   // ──── Login ────
-  const login = async (email, password) => {
+  const login = async (email, password, rememberMe = true, captchaToken, captchaAnswer, role) => {
     setError(null);
     try {
-      const response = await api.post('/auth/login', { email, password });
+      const response = await api.post('/auth/login', {
+        email,
+        password,
+        role,
+        captchaToken,
+        captchaAnswer,
+      });
 
       if (response.data.success) {
         const { user: userData, token } = response.data.data;
-        localStorage.setItem('anvaya_token', token);
+        if (rememberMe) {
+          localStorage.setItem('anvaya_token', token);
+          sessionStorage.removeItem('anvaya_token');
+        } else {
+          sessionStorage.setItem('anvaya_token', token);
+          localStorage.removeItem('anvaya_token');
+        }
         setUser(userData);
         return { success: true };
       }
@@ -99,6 +115,7 @@ export const AuthProvider = ({ children }) => {
   // ──── Logout ────
   const logout = () => {
     localStorage.removeItem('anvaya_token');
+    sessionStorage.removeItem('anvaya_token');
     setUser(null);
     setError(null);
   };
@@ -108,6 +125,8 @@ export const AuthProvider = ({ children }) => {
 
   const value = {
     user,
+    setUser,
+    refreshUser: loadUser,
     loading,
     error,
     register,

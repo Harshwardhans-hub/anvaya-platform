@@ -39,6 +39,11 @@ const mentorshipRequestSchema = new mongoose.Schema(
       minlength: [10, 'Message must be at least 10 characters'],
       maxlength: [1000, 'Message cannot exceed 1000 characters'],
     },
+    preferredMode: {
+      type: String,
+      enum: ['Video Call', 'Chat', 'In-Person', 'Flexible'],
+      default: 'Video Call',
+    },
     status: {
       type: String,
       enum: {

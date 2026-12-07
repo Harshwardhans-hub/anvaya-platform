@@ -58,6 +58,31 @@ const userSchema = new mongoose.Schema(
       },
       default: 'student',
     },
+    isVerified: {
+      type: Boolean,
+      default: function () {
+        return this.role !== 'alumni';
+      },
+    },
+    verificationStatus: {
+      type: String,
+      enum: ['pending', 'verified', 'rejected'],
+      default: function () {
+        return this.role === 'alumni' ? 'pending' : 'verified';
+      },
+    },
+    emailVerified: {
+      type: Boolean,
+      default: false,
+    },
+    otpCode: {
+      type: String,
+      select: false,
+    },
+    otpExpires: {
+      type: Date,
+      select: false,
+    },
     // Profile fields (will be expanded in later phases)
     bio: {
       type: String,
@@ -121,6 +146,8 @@ userSchema.methods.comparePassword = async function (candidatePassword) {
 userSchema.methods.toSafeObject = function () {
   const obj = this.toObject();
   delete obj.password;
+  delete obj.otpCode;
+  delete obj.otpExpires;
   return obj;
 };
 

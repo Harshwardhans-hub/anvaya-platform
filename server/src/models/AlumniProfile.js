@@ -20,6 +20,31 @@ const alumniProfileSchema = new mongoose.Schema(
       required: true,
       unique: true,
     },
+    branch: {
+      type: String,
+      trim: true,
+      default: 'CSE',
+    },
+    department: {
+      type: String,
+      trim: true,
+      default: 'Computer Science and Engineering',
+    },
+    gender: {
+      type: String,
+      enum: ['Male', 'Female', 'Other', 'Prefer not to say', ''],
+      default: '',
+    },
+    dob: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    resumeUrl: {
+      type: String,
+      trim: true,
+      default: '',
+    },
     graduationYear: {
       type: Number,
       required: [true, 'Graduation year is required'],

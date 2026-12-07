@@ -7,7 +7,6 @@ import {
   Calendar,
   Sparkles,
   ShieldCheck,
-  CheckCircle,
   ArrowRight,
   User,
   Compass,
@@ -41,20 +40,29 @@ import './DashboardPage.css';
  * - Real API integration with live MongoDB persistence.
  */
 const DashboardPage = () => {
-  const { user } = useAuth();
+  const { user, refreshUser } = useAuth();
   const isAlumni = user?.role === 'alumni';
+  const isAdmin = user?.role === 'admin';
+  const isStudent = user?.role === 'student';
 
   const [stats, setStats] = useState(null);
+  const [adminStats, setAdminStats] = useState(null);
   const [requests, setRequests] = useState([]);
   const [sessions, setSessions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState(isAlumni ? 'pending' : 'all');
 
-  // Phase 5: Recommendation state (students only)
+  // Phase 5 / Report ML: Recommendation state (students only)
   const [recommendations, setRecommendations] = useState([]);
   const [discoveryAlumni, setDiscoveryAlumni] = useState([]);
+  const [entityRecs, setEntityRecs] = useState({ jobs: [], events: [], resources: [] });
   const [recLoading, setRecLoading] = useState(false);
   const [recProfileComplete, setRecProfileComplete] = useState(true);
+
+  // Email OTP banner state
+  const [otpInput, setOtpInput] = useState('');
+  const [devOtpHint, setDevOtpHint] = useState('');
+  const [otpBusy, setOtpBusy] = useState(false);
 
   // Modal states
   const [scheduleModalOpen, setScheduleModalOpen] = useState(false);
@@ -77,6 +85,12 @@ const DashboardPage = () => {
   const loadDashboardData = useCallback(async () => {
     try {
       setLoading(true);
+      if (isAdmin) {
+        const admRes = await api.get('/admin/stats');
+        if (admRes.data.success) setAdminStats(admRes.data.data);
+        return;
+      }
+
       const [statsRes, reqsRes, sessRes] = await Promise.all([
         api.get('/mentorship/stats'),
         api.get('/mentorship/my-requests'),
@@ -91,25 +105,50 @@ const DashboardPage = () => {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [isAdmin]);
 
-  // Phase 5: Fetch personalised recommendations for students
+  // Fetch personalised ML recommendations for students
   const loadRecommendations = useCallback(async () => {
-    if (isAlumni) return; // alumni do not use this endpoint
+    if (isAlumni || isAdmin) return; // alumni & admin do not use student recommendation endpoints
     try {
       setRecLoading(true);
-      const res = await api.get('/recommendations/alumni?limit=6');
-      if (res.data.success) {
-        setRecommendations(res.data.data || []);
-        setDiscoveryAlumni(res.data.discoveryData || []);
-        setRecProfileComplete(res.data.studentProfileComplete !== false);
+      const [mentorRes, allRes] = await Promise.all([
+        api.get('/recommendations/alumni?limit=6'),
+        api.get('/recommendations/all'),
+      ]);
+      if (mentorRes.data.success) {
+        setRecommendations(mentorRes.data.data || []);
+        setDiscoveryAlumni(mentorRes.data.discoveryData || []);
+        setRecProfileComplete(mentorRes.data.studentProfileComplete !== false);
+      }
+      if (allRes.data.success) {
+        setEntityRecs(allRes.data.data || { jobs: [], events: [], resources: [] });
       }
     } catch (err) {
       console.error('Error loading recommendations:', err);
     } finally {
       setRecLoading(false);
     }
-  }, [isAlumni]);
+  }, [isAlumni, isAdmin]);
+
+  const handleDismissRecommendation = async (recommendationId, type) => {
+    if (!recommendationId) return;
+    try {
+      await api.put(`/recommendations/${recommendationId}/dismiss`);
+      if (type === 'Mentor') {
+        setRecommendations((prev) => prev.filter((r) => r.recommendationId !== recommendationId));
+      } else {
+        setEntityRecs((prev) => ({
+          ...prev,
+          jobs: prev.jobs.filter((j) => j.recommendationId !== recommendationId),
+          events: prev.events.filter((e) => e.recommendationId !== recommendationId),
+          resources: prev.resources.filter((r) => r.recommendationId !== recommendationId),
+        }));
+      }
+    } catch (err) {
+      console.error('Dismiss failed:', err);
+    }
+  };
 
   useEffect(() => {
     loadDashboardData();
@@ -228,27 +267,142 @@ const DashboardPage = () => {
         )}
 
         {/* ── Welcome Banner ── */}
+        {user && !user.emailVerified && (
+          <div
+            style={{
+              background: '#EFF6FF',
+              border: '1px solid #BFDBFE',
+              color: '#1E40AF',
+              borderRadius: '12px',
+              padding: '0.85rem 1.15rem',
+              marginBottom: '1rem',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '0.75rem',
+              fontSize: '0.875rem',
+            }}
+          >
+            <div>
+              <strong>Email OTP Verification Pending:</strong> Verify your email address to activate all alerts.
+              {devOtpHint && <span style={{ marginLeft: '0.5rem', fontWeight: 700 }}>(Dev OTP: {devOtpHint})</span>}
+            </div>
+            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                disabled={otpBusy}
+                onClick={async () => {
+                  try {
+                    setOtpBusy(true);
+                    const res = await api.post('/auth/send-otp');
+                    if (res.data?.data?.devOtp) setDevOtpHint(res.data.data.devOtp);
+                    setActionAlert({ type: 'success', message: 'Verification OTP sent to your email.' });
+                  } catch {
+                    setActionAlert({ type: 'error', message: 'Failed to send OTP' });
+                  } finally {
+                    setOtpBusy(false);
+                  }
+                }}
+              >
+                Send OTP
+              </button>
+              <input
+                type="text"
+                maxLength={6}
+                placeholder="6-digit OTP"
+                className="form-input"
+                style={{ width: '125px', padding: '0.35rem 0.6rem', fontSize: '0.85rem' }}
+                value={otpInput}
+                onChange={(e) => setOtpInput(e.target.value)}
+              />
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                disabled={otpBusy || otpInput.length !== 6}
+                onClick={async () => {
+                  try {
+                    setOtpBusy(true);
+                    await api.post('/auth/verify-otp', { otp: otpInput });
+                    await refreshUser();
+                    setActionAlert({ type: 'success', message: 'Email verified successfully!' });
+                  } catch (err) {
+                    setActionAlert({ type: 'error', message: err.response?.data?.message || 'Invalid OTP' });
+                  } finally {
+                    setOtpBusy(false);
+                  }
+                }}
+              >
+                Verify
+              </button>
+            </div>
+          </div>
+        )}
+
+        {isAlumni && user?.verificationStatus !== 'verified' && (
+          <div
+            style={{
+              background: '#FFFBEB',
+              border: '1px solid #FDE68A',
+              color: '#92400E',
+              borderRadius: '12px',
+              padding: '0.85rem 1.15rem',
+              marginBottom: '1rem',
+              fontSize: '0.875rem',
+            }}
+          >
+            <strong>Institutional Verification Status ({user?.verificationStatus || 'pending'}):</strong> Your alumni account is queued for review by a department administrator.
+          </div>
+        )}
+
+        {isAdmin && (
+          <div
+            style={{
+              background: '#ECFDF5',
+              border: '1px solid #A7F3D0',
+              color: '#065F46',
+              borderRadius: '12px',
+              padding: '0.85rem 1.15rem',
+              marginBottom: '1rem',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '0.75rem',
+            }}
+          >
+            <span><strong>Administrator Access Active:</strong> Review pending alumni verifications, content moderation, AI recommendations, and audit logs.</span>
+            <Link to="/admin" className="btn btn-primary btn-sm" style={{ textDecoration: 'none' }}>
+              Open Admin Console →
+            </Link>
+          </div>
+        )}
+
         <section className="dashboard-banner">
           <div className="dashboard-banner__content">
             <div className="dashboard-banner__badge">
               <Sparkles size={14} />
               <span>
-                {isAlumni
-                  ? 'Alumni Mentor Workspace (Phase 4 Active)'
-                  : 'Student Mentorship Workspace (Phase 4 Active)'}
+                {isAdmin
+                  ? 'Department Administrator Workspace'
+                  : isAlumni
+                  ? 'Alumni Mentor Workspace'
+                  : 'Student Mentorship Workspace'}
               </span>
             </div>
             <h1 className="dashboard-banner__title">
               Welcome back, {user?.name?.split(' ')[0]}!
             </h1>
             <p className="dashboard-banner__text">
-              {isAlumni
+              {isAdmin
+                ? 'Verify institutional alumni accounts, moderate opportunities, events, and resources, audit AI recommendations, and track platform analytics.'
+                : isAlumni
                 ? 'Review student mentorship applications, accept requests, and schedule virtual or on-campus mentoring sessions.'
                 : 'Track the status of your mentorship requests, review alumni feedback, and attend scheduled guidance sessions.'}
             </p>
 
             <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.25rem', flexWrap: 'wrap' }}>
-              {!isAlumni && (
+              {isStudent && (
                 <Link
                   to="/alumni"
                   className="btn btn-accent"
@@ -259,6 +413,17 @@ const DashboardPage = () => {
                   <ArrowRight size={16} />
                 </Link>
               )}
+              {isAdmin && (
+                <Link
+                  to="/admin"
+                  className="btn btn-accent"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none' }}
+                >
+                  <ShieldCheck size={18} />
+                  <span>Open Admin Console</span>
+                  <ArrowRight size={16} />
+                </Link>
+              )}
               <Link
                 to="/profile"
                 className={isAlumni ? 'btn btn-accent' : 'btn'}
@@ -266,15 +431,15 @@ const DashboardPage = () => {
                   isAlumni
                     ? { display: 'inline-flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none' }
                     : {
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.5rem',
-                        textDecoration: 'none',
-                        backgroundColor: 'rgba(255, 255, 255, 0.15)',
-                        color: '#FFFFFF',
-                        backdropFilter: 'blur(8px)',
-                        border: '1px solid rgba(255, 255, 255, 0.25)',
-                      }
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.5rem',
+                      textDecoration: 'none',
+                      backgroundColor: 'rgba(255, 255, 255, 0.15)',
+                      color: '#FFFFFF',
+                      backdropFilter: 'blur(8px)',
+                      border: '1px solid rgba(255, 255, 255, 0.25)',
+                    }
                 }
               >
                 <User size={18} />
@@ -287,6 +452,7 @@ const DashboardPage = () => {
         </section>
 
         {/* ── Profile Summary Card with Completion Meter ── */}
+        {!isAdmin && (
         <section className="profile-summary-box">
           <div className="profile-summary-left">
             <div className="profile-summary-avatar">{initials}</div>
@@ -294,12 +460,10 @@ const DashboardPage = () => {
               <span className="profile-summary-name">{user?.name}</span>
               <span className="profile-summary-sub">
                 {isAlumni
-                  ? `${stats?.profile?.designation || 'Alumni Mentor'} ${
-                      stats?.profile?.company ? `@ ${stats.profile.company}` : ''
-                    }`
-                  : `${stats?.profile?.branch || 'Student Member'} ${
-                      stats?.profile?.academicYear ? `(${stats.profile.academicYear})` : ''
-                    }`}
+                  ? `${stats?.profile?.designation || 'Alumni Mentor'} ${stats?.profile?.company ? `@ ${stats.profile.company}` : ''
+                  }`
+                  : `${stats?.profile?.branch || 'Student Member'} ${stats?.profile?.academicYear ? `(${stats.profile.academicYear})` : ''
+                  }`}
               </span>
             </div>
           </div>
@@ -317,10 +481,74 @@ const DashboardPage = () => {
             </div>
           </div>
         </section>
+        )}
 
         {/* ── Metrics Counter Cards ── */}
         <div className="dashboard-grid">
-          {isAlumni ? (
+          {isAdmin ? (
+            <>
+              <div className="dashboard-card">
+                <div className="dashboard-card__header">
+                  <div className="dashboard-card__icon dashboard-card__icon--blue">
+                    <Users size={22} />
+                  </div>
+                  <span className="tech-tag">Accounts</span>
+                </div>
+                <h2 className="dashboard-card__title">Platform Users</h2>
+                <div className="dashboard-card__value">{adminStats?.totalUsers || 0}</div>
+                <p className="dashboard-card__desc">
+                  {adminStats?.studentCount || 0} students • {adminStats?.alumniCount || 0} alumni
+                </p>
+              </div>
+
+              <div className="dashboard-card">
+                <div className="dashboard-card__header">
+                  <div className="dashboard-card__icon dashboard-card__icon--amber">
+                    <ShieldCheck size={22} />
+                  </div>
+                  <span className="tech-tag" style={{ color: '#D97706', borderColor: '#FDE68A' }}>
+                    Verification
+                  </span>
+                </div>
+                <h2 className="dashboard-card__title">Pending Alumni</h2>
+                <div className="dashboard-card__value">{adminStats?.pendingVerifications || 0}</div>
+                <p className="dashboard-card__desc">Awaiting institutional approval</p>
+              </div>
+
+              <div className="dashboard-card">
+                <div className="dashboard-card__header">
+                  <div className="dashboard-card__icon dashboard-card__icon--teal">
+                    <Briefcase size={22} />
+                  </div>
+                  <span className="tech-tag">Content</span>
+                </div>
+                <h2 className="dashboard-card__title">Ecosystem Listings</h2>
+                <div className="dashboard-card__value">
+                  {(adminStats?.opportunityCount || 0) +
+                    (adminStats?.eventCount || 0) +
+                    (adminStats?.resourceCount || 0)}
+                </div>
+                <p className="dashboard-card__desc">
+                  {adminStats?.opportunityCount || 0} jobs • {adminStats?.eventCount || 0} events •{' '}
+                  {adminStats?.resourceCount || 0} resources
+                </p>
+              </div>
+
+              <div className="dashboard-card">
+                <div className="dashboard-card__header">
+                  <div className="dashboard-card__icon dashboard-card__icon--purple">
+                    <Sparkles size={22} />
+                  </div>
+                  <span className="tech-tag">AI Audit</span>
+                </div>
+                <h2 className="dashboard-card__title">AI Recommendations</h2>
+                <div className="dashboard-card__value">{adminStats?.recommendationCount || 0}</div>
+                <p className="dashboard-card__desc">
+                  {adminStats?.mentorshipTotal || 0} total mentorship requests
+                </p>
+              </div>
+            </>
+          ) : isAlumni ? (
             <>
               <div className="dashboard-card">
                 <div className="dashboard-card__header">
@@ -432,7 +660,7 @@ const DashboardPage = () => {
         {/* ════════════════════════════════════════════════════
             Phase 5: Recommended Mentors For You (Students)
             ════════════════════════════════════════════════════ */}
-        {!isAlumni && (
+        {!isAlumni && !isAdmin && (
           <section className="rec-section">
             <div className="rec-section__header">
               <h2 className="rec-section__title">
@@ -559,20 +787,32 @@ const DashboardPage = () => {
                     const initial = rec.user?.name ? rec.user.name.charAt(0).toUpperCase() : '?';
                     const scoreClass =
                       rec.score >= 60 ? 'rec-score-fill--high'
-                      : rec.score >= 30 ? 'rec-score-fill--medium'
-                      : 'rec-score-fill--low';
+                        : rec.score >= 30 ? 'rec-score-fill--medium'
+                          : 'rec-score-fill--low';
 
                     return (
                       <div key={String(rec._id)} className="rec-card">
                         {/* Header */}
-                        <div className="rec-card__header">
-                          <div className="rec-card__avatar">{initial}</div>
-                          <div>
-                            <div className="rec-card__name">{rec.user?.name}</div>
-                            <div className="rec-card__role">
-                              {rec.designation} @ {rec.company}
+                        <div className="rec-card__header" style={{ justifyContent: 'space-between' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                            <div className="rec-card__avatar">{initial}</div>
+                            <div>
+                              <div className="rec-card__name">{rec.user?.name}</div>
+                              <div className="rec-card__role">
+                                {rec.designation} @ {rec.company}
+                              </div>
                             </div>
                           </div>
+                          {rec.recommendationId && (
+                            <button
+                              type="button"
+                              onClick={() => handleDismissRecommendation(rec.recommendationId, 'Mentor')}
+                              title="Dismiss recommendation"
+                              style={{ background: 'none', border: 'none', color: '#94A3B8', cursor: 'pointer', padding: '0.2rem' }}
+                            >
+                              <X size={16} />
+                            </button>
+                          )}
                         </div>
 
                         {/* Match score bar */}
@@ -690,11 +930,140 @@ const DashboardPage = () => {
                     </div>
                   </div>
                 )}
+                {/* Multi-entity ML Recommendations: Jobs, Events, Resources */}
+                {(entityRecs.jobs.length > 0 || entityRecs.events.length > 0 || entityRecs.resources.length > 0) && (
+                  <div className="rec-discovery-section" style={{ marginTop: '1.5rem' }}>
+                    <div className="rec-discovery-header">
+                      <div className="rec-discovery-title">
+                        <Sparkles size={18} color="#1D4ED8" />
+                        <span>Recommended Opportunities, Events &amp; Resources</span>
+                        <span className="rec-discovery-badge">TF-IDF Matched</span>
+                      </div>
+                    </div>
+                    <div className="rec-grid">
+                      {entityRecs.jobs.slice(0, 2).map((job) => (
+                        <div key={`job-${job._id}`} className="rec-card">
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                            <span className="tech-tag">Job • {job.score}% Match</span>
+                            {job.recommendationId && (
+                              <button
+                                type="button"
+                                onClick={() => handleDismissRecommendation(job.recommendationId, 'Job')}
+                                style={{ background: 'none', border: 'none', color: '#94A3B8', cursor: 'pointer' }}
+                              >
+                                <X size={15} />
+                              </button>
+                            )}
+                          </div>
+                          <div className="rec-card__name" style={{ marginTop: '0.4rem' }}>{job.title}</div>
+                          <div className="rec-card__role">{job.company} • {job.location}</div>
+                          <div className="rec-card__footer" style={{ marginTop: '0.75rem' }}>
+                            <Link to="/opportunities" className="rec-card__cta">
+                              <span>View Opportunity</span>
+                              <ArrowRight size={14} />
+                            </Link>
+                          </div>
+                        </div>
+                      ))}
+                      {entityRecs.events.slice(0, 2).map((ev) => (
+                        <div key={`ev-${ev._id}`} className="rec-card">
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                            <span className="tech-tag">Event • {ev.score}% Match</span>
+                            {ev.recommendationId && (
+                              <button
+                                type="button"
+                                onClick={() => handleDismissRecommendation(ev.recommendationId, 'Event')}
+                                style={{ background: 'none', border: 'none', color: '#94A3B8', cursor: 'pointer' }}
+                              >
+                                <X size={15} />
+                              </button>
+                            )}
+                          </div>
+                          <div className="rec-card__name" style={{ marginTop: '0.4rem' }}>{ev.title}</div>
+                          <div className="rec-card__role">{ev.type} • {ev.time}</div>
+                          <div className="rec-card__footer" style={{ marginTop: '0.75rem' }}>
+                            <Link to="/events" className="rec-card__cta">
+                              <span>View Event</span>
+                              <ArrowRight size={14} />
+                            </Link>
+                          </div>
+                        </div>
+                      ))}
+                      {entityRecs.resources.slice(0, 2).map((resItem) => (
+                        <div key={`res-${resItem._id}`} className="rec-card">
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                            <span className="tech-tag">Resource • {resItem.score}% Match</span>
+                            {resItem.recommendationId && (
+                              <button
+                                type="button"
+                                onClick={() => handleDismissRecommendation(resItem.recommendationId, 'Resource')}
+                                style={{ background: 'none', border: 'none', color: '#94A3B8', cursor: 'pointer' }}
+                              >
+                                <X size={15} />
+                              </button>
+                            )}
+                          </div>
+                          <div className="rec-card__name" style={{ marginTop: '0.4rem' }}>{resItem.title}</div>
+                          <div className="rec-card__role">{resItem.type}</div>
+                          <div className="rec-card__footer" style={{ marginTop: '0.75rem' }}>
+                            <Link to="/resources" className="rec-card__cta">
+                              <span>Open Resource</span>
+                              <ArrowRight size={14} />
+                            </Link>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </>
             )}
           </section>
         )}
 
+        {/* ── Admin Management Quick Links OR Student/Alumni Sessions & Requests ── */}
+        {isAdmin ? (
+          <section>
+            <div className="dashboard-section-title">
+              <span>Administrative &amp; Moderation Controls</span>
+            </div>
+            <div className="dashboard-grid">
+              <Link to="/admin" className="dashboard-card" style={{ textDecoration: 'none', color: 'inherit' }}>
+                <div className="dashboard-card__header">
+                  <div className="dashboard-card__icon dashboard-card__icon--blue"><ShieldCheck size={22} /></div>
+                  <span className="tech-tag">Admin Console</span>
+                </div>
+                <h2 className="dashboard-card__title">Verify Alumni &amp; Audit Logs</h2>
+                <p className="dashboard-card__desc">Approve/reject pending accounts, review AI recommendations, and inspect logs.</p>
+              </Link>
+              <Link to="/opportunities" className="dashboard-card" style={{ textDecoration: 'none', color: 'inherit' }}>
+                <div className="dashboard-card__header">
+                  <div className="dashboard-card__icon dashboard-card__icon--amber"><Briefcase size={22} /></div>
+                  <span className="tech-tag">Placements</span>
+                </div>
+                <h2 className="dashboard-card__title">Manage Opportunities</h2>
+                <p className="dashboard-card__desc">Post official drives or oversee student job and internship listings.</p>
+              </Link>
+              <Link to="/events" className="dashboard-card" style={{ textDecoration: 'none', color: 'inherit' }}>
+                <div className="dashboard-card__header">
+                  <div className="dashboard-card__icon dashboard-card__icon--teal"><Calendar size={22} /></div>
+                  <span className="tech-tag">Events</span>
+                </div>
+                <h2 className="dashboard-card__title">Manage Events &amp; Webinars</h2>
+                <p className="dashboard-card__desc">Schedule department seminars or close completed events.</p>
+              </Link>
+              <Link to="/resources" className="dashboard-card" style={{ textDecoration: 'none', color: 'inherit' }}>
+                <div className="dashboard-card__header">
+                  <div className="dashboard-card__icon dashboard-card__icon--purple"><BookOpen size={22} /></div>
+                  <span className="tech-tag">Resources</span>
+                </div>
+                <h2 className="dashboard-card__title">Manage Study Resources</h2>
+                <p className="dashboard-card__desc">Share or moderate PDFs, technical articles, and interview kits.</p>
+              </Link>
+            </div>
+          </section>
+        ) : (
+        <>
         {/* ── Scheduled Sessions Section ── */}
         {sessions.length > 0 && (
           <section style={{ marginBottom: '2.5rem' }}>
@@ -930,37 +1299,9 @@ const DashboardPage = () => {
             </div>
           )}
         </section>
+        </>
+        )}
 
-        {/* ── Architecture Highlights Panel ── */}
-        <section className="dashboard-viva-panel">
-          <div className="dashboard-viva-panel__header">
-            <ShieldCheck size={26} className="dashboard-viva-panel__icon" />
-            <h2 className="dashboard-viva-panel__title">
-              Technical Architecture Highlights (Phase 5: Recommendation Engine)
-            </h2>
-          </div>
-          <div className="dashboard-viva-panel__content">
-            <p>
-              Phase 5 adds a transparent, explainable <strong>weighted recommendation algorithm</strong>
-              that scores every alumni mentor against the student&apos;s profile across four dimensions:
-            </p>
-            <ul style={{ paddingLeft: '1.25rem', marginTop: '0.5rem', lineHeight: '1.7' }}>
-              <li><strong>Shared Skills (40 pts):</strong> Points proportional to matched skills ratio, capped at 40.</li>
-              <li><strong>Interest ↔ Expertise Match (30 pts):</strong> Student interests matched against alumni expertise tags.</li>
-              <li><strong>Career Goals ↔ Expertise (20 pts):</strong> Free-text goals tokenised and cross-matched against expertise.</li>
-              <li><strong>Branch Relevance (10 pts):</strong> Academic branch matched to alumni designation, company, or skills.</li>
-            </ul>
-            <p style={{ marginTop: '0.75rem' }}>
-              <strong>Security:</strong> Protected by <code>protect</code> (JWT verification) + <code>authorize('student')</code> (role guard). Alumni tokens receive HTTP 403 Forbidden.
-            </p>
-            <div className="dashboard-viva-panel__badge-row">
-              <span className="tech-tag"><CheckCircle size={14} color="#16A34A" /> Deterministic Weighted Scoring</span>
-              <span className="tech-tag"><CheckCircle size={14} color="#16A34A" /> Student-Only Authorization</span>
-              <span className="tech-tag"><CheckCircle size={14} color="#16A34A" /> Human-Readable Match Reasons</span>
-              <span className="tech-tag"><CheckCircle size={14} color="#16A34A" /> Missing-Field Safe</span>
-            </div>
-          </div>
-        </section>
       </main>
 
       {/* ── Modal: Schedule Session (Alumni) ── */}

@@ -2,42 +2,6 @@
    LandingPage.css — Styles for the ANVAYA landing page
    ============================================ */
 
-/* ── Server Status Indicator ── */
-.server-status {
-  position: fixed;
-  bottom: var(--space-4);
-  right: var(--space-4);
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-full);
-  font-size: var(--font-size-xs);
-  font-weight: 600;
-  z-index: 100;
-  backdrop-filter: blur(8px);
-  transition: all var(--transition-base);
-}
-
-.server-status--connected {
-  background: rgba(5, 150, 105, 0.12);
-  color: var(--color-success);
-  border: 1px solid rgba(5, 150, 105, 0.25);
-}
-
-.server-status--checking {
-  background: rgba(245, 158, 11, 0.12);
-  color: var(--color-warning);
-  border: 1px solid rgba(245, 158, 11, 0.25);
-  animation: pulse 1.5s infinite;
-}
-
-.server-status--disconnected {
-  background: rgba(220, 38, 38, 0.12);
-  color: var(--color-error);
-  border: 1px solid rgba(220, 38, 38, 0.25);
-}
-
 /* ── Hero Section ── */
 .hero {
   position: relative;

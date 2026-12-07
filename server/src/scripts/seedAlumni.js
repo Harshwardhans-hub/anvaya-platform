@@ -112,8 +112,16 @@ async function seed() {
           password: 'Password@123',
           role: 'alumni',
           bio: item.bio,
+          isVerified: true,
+          verificationStatus: 'verified',
+          emailVerified: true,
         });
         console.log(`Created User: ${user.name} (${user.email})`);
+      } else if (!user.isVerified) {
+        user.isVerified = true;
+        user.verificationStatus = 'verified';
+        user.emailVerified = true;
+        await user.save();
       }
 
       // Upsert AlumniProfile

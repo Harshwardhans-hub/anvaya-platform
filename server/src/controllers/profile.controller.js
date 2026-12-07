@@ -46,6 +46,11 @@ const getMyProfile = async (req, res) => {
       }
     } else if (role === 'alumni') {
       profile = await AlumniProfile.findOne({ user: userId });
+    } else if (role === 'admin') {
+      profile = {
+        department: 'Technical Education Department',
+        bio: req.user.bio || '',
+      };
     }
 
     res.status(200).json({
@@ -75,9 +80,14 @@ const updateMyProfile = async (req, res) => {
     const userId = req.user._id;
     const role = req.user.role;
 
-    // Optional user name or avatar update
+    // Optional user name, bio, or avatar update
     if (req.body.name && req.body.name.trim().length >= 2) {
       req.user.name = req.body.name.trim();
+    }
+    if (role === 'admin' && req.body.bio !== undefined) {
+      req.user.bio = String(req.body.bio).trim();
+    }
+    if (req.user.isModified()) {
       await req.user.save();
     }
 
@@ -86,8 +96,13 @@ const updateMyProfile = async (req, res) => {
     if (role === 'student') {
       const allowedStudentFields = {};
 
+      if (req.body.rollNo !== undefined) allowedStudentFields.rollNo = String(req.body.rollNo).trim();
+      if (req.body.department !== undefined) allowedStudentFields.department = String(req.body.department).trim();
       if (req.body.branch !== undefined) allowedStudentFields.branch = req.body.branch.trim();
       if (req.body.academicYear !== undefined) allowedStudentFields.academicYear = req.body.academicYear.trim();
+      if (req.body.gender !== undefined) allowedStudentFields.gender = String(req.body.gender).trim();
+      if (req.body.dob !== undefined) allowedStudentFields.dob = String(req.body.dob).trim();
+      if (req.body.resumeUrl !== undefined) allowedStudentFields.resumeUrl = String(req.body.resumeUrl).trim();
       if (req.body.bio !== undefined) allowedStudentFields.bio = req.body.bio.trim();
       if (req.body.careerGoals !== undefined) allowedStudentFields.careerGoals = req.body.careerGoals.trim();
       if (req.body.githubUrl !== undefined) allowedStudentFields.githubUrl = req.body.githubUrl.trim();
@@ -109,6 +124,11 @@ const updateMyProfile = async (req, res) => {
     } else if (role === 'alumni') {
       const allowedAlumniFields = {};
 
+      if (req.body.branch !== undefined) allowedAlumniFields.branch = String(req.body.branch).trim();
+      if (req.body.department !== undefined) allowedAlumniFields.department = String(req.body.department).trim();
+      if (req.body.gender !== undefined) allowedAlumniFields.gender = String(req.body.gender).trim();
+      if (req.body.dob !== undefined) allowedAlumniFields.dob = String(req.body.dob).trim();
+      if (req.body.resumeUrl !== undefined) allowedAlumniFields.resumeUrl = String(req.body.resumeUrl).trim();
       if (req.body.company !== undefined) allowedAlumniFields.company = req.body.company.trim();
       if (req.body.designation !== undefined) allowedAlumniFields.designation = req.body.designation.trim();
       if (req.body.graduationYear !== undefined) allowedAlumniFields.graduationYear = Number(req.body.graduationYear);
@@ -132,6 +152,11 @@ const updateMyProfile = async (req, res) => {
         { $set: allowedAlumniFields },
         { new: true, upsert: true, runValidators: true }
       );
+    } else if (role === 'admin') {
+      updatedProfile = {
+        department: 'Technical Education Department',
+        bio: req.user.bio || '',
+      };
     } else {
       return res.status(400).json({
         success: false,
@@ -209,6 +234,28 @@ const getAlumniDirectory = async (req, res) => {
       }
     }
 
+    // Filter by branch
+    if (req.query.branch && req.query.branch.trim()) {
+      queryConditions.branch = { $regex: new RegExp(req.query.branch.trim(), 'i') };
+    }
+
+    // Filter by location
+    if (req.query.location && req.query.location.trim()) {
+      queryConditions.location = { $regex: new RegExp(req.query.location.trim(), 'i') };
+    }
+
+    // Filter by domain / expertise
+    if (req.query.expertise && req.query.expertise.trim()) {
+      queryConditions.expertise = { $regex: new RegExp(req.query.expertise.trim(), 'i') };
+    }
+
+    // Filter by mentorship availability
+    if (req.query.available === 'true') {
+      queryConditions.availableForMentorship = true;
+    } else if (req.query.available === 'false') {
+      queryConditions.availableForMentorship = false;
+    }
+
     // Broad search across name, company, designation, skills, and expertise
     if (req.query.search && req.query.search.trim()) {
       const searchRegex = new RegExp(req.query.search.trim(), 'i');
@@ -224,6 +271,8 @@ const getAlumniDirectory = async (req, res) => {
         { user: { $in: matchingUserIds } },
         { company: { $regex: searchRegex } },
         { designation: { $regex: searchRegex } },
+        { branch: { $regex: searchRegex } },
+        { location: { $regex: searchRegex } },
         { skills: { $in: [searchRegex] } },
         { expertise: { $in: [searchRegex] } },
         { bio: { $regex: searchRegex } },
@@ -233,21 +282,29 @@ const getAlumniDirectory = async (req, res) => {
     // Total count for pagination
     const total = await AlumniProfile.countDocuments(queryConditions);
 
+    const sortMap =
+      req.query.sort === 'experience'
+        ? { experience: -1, graduationYear: -1 }
+        : { graduationYear: -1, createdAt: -1 };
+
     // Fetch paginated results with populated user data (omitting password/sensitive fields)
     const alumniList = await AlumniProfile.find(queryConditions)
-      .sort({ graduationYear: -1, createdAt: -1 })
+      .sort(sortMap)
       .skip(skip)
       .limit(limit)
-      .populate('user', 'name email avatar role createdAt');
+      .populate('user', 'name email avatar role isVerified verificationStatus createdAt');
 
     // Filter out any orphaned documents where user is null
     const validAlumni = alumniList.filter((item) => item.user !== null);
 
     // Fetch distinct filter metadata to populate dynamic filter chips on the frontend
-    const [companies, allSkills, years] = await Promise.all([
+    const [companies, allSkills, years, locations, expertiseList, branches] = await Promise.all([
       AlumniProfile.distinct('company'),
       AlumniProfile.distinct('skills'),
       AlumniProfile.distinct('graduationYear'),
+      AlumniProfile.distinct('location'),
+      AlumniProfile.distinct('expertise'),
+      AlumniProfile.distinct('branch'),
     ]);
 
     res.status(200).json({
@@ -260,6 +317,9 @@ const getAlumniDirectory = async (req, res) => {
         companies: companies.filter(Boolean).sort(),
         skills: allSkills.filter(Boolean).sort(),
         graduationYears: years.filter(Boolean).sort((a, b) => b - a),
+        locations: locations.filter(Boolean).sort(),
+        expertise: expertiseList.filter(Boolean).sort(),
+        branches: branches.filter(Boolean).sort(),
       },
       data: validAlumni,
     });
@@ -440,6 +500,9 @@ const seedAlumni = async (req, res) => {
           password: 'Password@123',
           role: 'alumni',
           bio: data.bio,
+          isVerified: true,
+          verificationStatus: 'verified',
+          emailVerified: true,
         });
       }
 
@@ -480,10 +543,62 @@ const seedAlumni = async (req, res) => {
   }
 };
 
+/**
+ * POST /api/profile/upload-resume
+ * Uploads a resume file (PDF/DOC/DOCX <= 10MB) and attaches its URL to the user's profile.
+ */
+const uploadMyResume = async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ success: false, message: 'No resume file uploaded' });
+    }
+    const resumeUrl = `/uploads/resumes/${req.file.filename}`;
+    const Model = req.user.role === 'alumni' ? AlumniProfile : StudentProfile;
+    await Model.findOneAndUpdate(
+      { user: req.user._id },
+      { $set: { resumeUrl } },
+      { upsert: true, new: true }
+    );
+    res.status(200).json({
+      success: true,
+      message: 'Resume uploaded successfully',
+      data: { resumeUrl, fileName: req.file.originalname },
+    });
+  } catch (error) {
+    console.error('Resume upload error:', error);
+    res.status(500).json({ success: false, message: 'Server error uploading resume' });
+  }
+};
+
+/**
+ * POST /api/profile/upload-avatar
+ * Uploads a profile photo (PNG/JPG/WEBP <= 5MB) and updates User.avatar.
+ */
+const uploadMyAvatar = async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ success: false, message: 'No photo file uploaded' });
+    }
+    const avatarUrl = `/uploads/avatars/${req.file.filename}`;
+    req.user.avatar = avatarUrl;
+    await req.user.save();
+    res.status(200).json({
+      success: true,
+      message: 'Profile photo uploaded successfully',
+      data: { avatar: avatarUrl, user: req.user.toSafeObject() },
+    });
+  } catch (error) {
+    console.error('Avatar upload error:', error);
+    res.status(500).json({ success: false, message: 'Server error uploading profile photo' });
+  }
+};
+
 module.exports = {
   getMyProfile,
   updateMyProfile,
   getAlumniDirectory,
   getAlumniById,
   seedAlumni,
+  uploadMyResume,
+  uploadMyAvatar,
 };

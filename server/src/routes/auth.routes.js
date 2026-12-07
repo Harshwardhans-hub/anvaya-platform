@@ -1,6 +1,15 @@
 const express = require('express');
 const { body } = require('express-validator');
-const { register, login, getMe } = require('../controllers/auth.controller');
+const {
+  getCaptcha,
+  register,
+  login,
+  getMe,
+  sendOtp,
+  verifyOtp,
+  forgotPassword,
+  resetPassword,
+} = require('../controllers/auth.controller');
 const { protect } = require('../middleware/auth.middleware');
 
 const router = express.Router();
@@ -19,6 +28,9 @@ const router = express.Router();
  *  validation failed. This is server-side validation — we never rely only
  *  on frontend form checks because an attacker can bypass them."
  */
+
+// ──── GET /api/auth/captcha ────
+router.get('/captcha', getCaptcha);
 
 // ──── POST /api/auth/register ────
 router.post(
@@ -64,6 +76,10 @@ router.post(
     body('password')
       .notEmpty()
       .withMessage('Password is required'),
+    body('role')
+      .optional()
+      .isIn(['student', 'alumni', 'admin'])
+      .withMessage('Role must be student, alumni, or admin'),
   ],
   login
 );
@@ -71,5 +87,11 @@ router.post(
 // ──── GET /api/auth/me ────
 // Protected: requires a valid JWT in the Authorization header
 router.get('/me', protect, getMe);
+
+// ──── OTP & Password Reset Routes ────
+router.post('/send-otp', protect, sendOtp);
+router.post('/verify-otp', protect, verifyOtp);
+router.post('/forgot-password', forgotPassword);
+router.post('/reset-password', resetPassword);
 
 module.exports = router;

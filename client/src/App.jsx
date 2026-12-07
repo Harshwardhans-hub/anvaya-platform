@@ -6,6 +6,11 @@ import RegisterPage from './pages/RegisterPage';
 import DashboardPage from './pages/DashboardPage';
 import StudentProfilePage from './pages/StudentProfilePage';
 import AlumniDirectoryPage from './pages/AlumniDirectoryPage';
+import OpportunitiesPage from './pages/OpportunitiesPage';
+import EventsPage from './pages/EventsPage';
+import ResourcesPage from './pages/ResourcesPage';
+import MessagesPage from './pages/MessagesPage';
+import AdminDashboardPage from './pages/AdminDashboardPage';
 import ProtectedRoute from './components/ProtectedRoute';
 
 /**
@@ -37,11 +42,20 @@ function App() {
           <Route element={<ProtectedRoute />}>
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/profile" element={<StudentProfilePage />} />
+            <Route path="/opportunities" element={<OpportunitiesPage />} />
+            <Route path="/events" element={<EventsPage />} />
+            <Route path="/resources" element={<ResourcesPage />} />
+            <Route path="/messages" element={<MessagesPage />} />
           </Route>
 
-          {/* Student-only Alumni Directory (mentors do not request mentorship from other mentors) */}
-          <Route element={<ProtectedRoute allowedRoles={['student', 'admin']} />}>
+          {/* Student-only Alumni Directory (mentors and admins do not request mentorship) */}
+          <Route element={<ProtectedRoute allowedRoles={['student']} />}>
             <Route path="/alumni" element={<AlumniDirectoryPage />} />
+          </Route>
+
+          {/* Admin Oversight & Moderation Module */}
+          <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
+            <Route path="/admin" element={<AdminDashboardPage />} />
           </Route>
 
           {/* Fallback Catch-all Route */}

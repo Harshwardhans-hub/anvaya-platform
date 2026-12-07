@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   GraduationCap,
@@ -14,6 +14,8 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import CaptchaBox from '../components/CaptchaBox';
+import api from '../services/api';
 import './AuthPages.css';
 
 /**
@@ -41,7 +43,11 @@ import './AuthPages.css';
 
 const RegisterPage = () => {
   const navigate = useNavigate();
-  const { register, error: authError, clearError } = useAuth();
+  const { register, refreshUser, error: authError, clearError } = useAuth();
+  const [otpModal, setOtpModal] = useState(null); // { devOtp?: string }
+  const [otpInput, setOtpInput] = useState('');
+  const [otpError, setOtpError] = useState('');
+  const [verifyingOtp, setVerifyingOtp] = useState(false);
 
   const [formData, setFormData] = useState({
     name: '',
@@ -55,6 +61,14 @@ const RegisterPage = () => {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [formErrors, setFormErrors] = useState({});
+  const [captchaToken, setCaptchaToken] = useState('');
+  const [captchaAnswer, setCaptchaAnswer] = useState('');
+  const [captchaRefresh, setCaptchaRefresh] = useState(0);
+
+  const handleCaptchaAnswer = useCallback((val) => {
+    setCaptchaAnswer(val);
+    setFormErrors((prev) => (prev.captcha ? { ...prev, captcha: '' } : prev));
+  }, []);
 
   // ── Handle input change ──
   const handleChange = (e) => {
@@ -101,6 +115,10 @@ const RegisterPage = () => {
       errors.confirmPassword = 'Passwords do not match';
     }
 
+    if (!captchaAnswer.trim()) {
+      errors.captcha = 'Please enter the CAPTCHA code';
+    }
+
     setFormErrors(errors);
     return Object.keys(errors).length === 0;
   };
@@ -115,12 +133,16 @@ const RegisterPage = () => {
       formData.name.trim(),
       formData.email.trim().toLowerCase(),
       formData.password,
-      formData.role
+      formData.role,
+      captchaToken,
+      captchaAnswer
     );
     setLoading(false);
 
     if (result.success) {
-      navigate('/dashboard');
+      setOtpModal({ devOtp: result.devOtp });
+    } else {
+      setCaptchaRefresh((n) => n + 1);
     }
   };
 
@@ -348,6 +370,15 @@ const RegisterPage = () => {
               )}
             </div>
 
+            <CaptchaBox
+              value={captchaAnswer}
+              onTokenChange={setCaptchaToken}
+              onAnswerChange={handleCaptchaAnswer}
+              refreshSignal={captchaRefresh}
+              disabled={loading}
+              error={formErrors.captcha}
+            />
+
             {/* Submit Button */}
             <button
               type="submit"
@@ -377,6 +408,71 @@ const RegisterPage = () => {
           </p>
         </div>
       </div>
+
+      {/* Email OTP Verification Step (TP-04) */}
+      {otpModal && (
+        <div className="modal-overlay">
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: '0.4rem' }}>
+              Verify Your Email via OTP
+            </h2>
+            <p style={{ color: '#64748B', fontSize: '0.875rem', marginBottom: '0.9rem' }}>
+              Enter the 6-digit OTP sent to <strong>{formData.email}</strong>.
+              {otpModal.devOtp && (
+                <span style={{ display: 'block', marginTop: '0.4rem', color: '#1D4ED8', fontWeight: 700 }}>
+                  Development OTP: {otpModal.devOtp}
+                </span>
+              )}
+            </p>
+            {otpError && (
+              <div className="auth-alert auth-alert--error" style={{ marginBottom: '0.9rem' }}>
+                <span>{otpError}</span>
+              </div>
+            )}
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                try {
+                  setVerifyingOtp(true);
+                  setOtpError('');
+                  await api.post('/auth/verify-otp', { otp: otpInput });
+                  await refreshUser();
+                  navigate('/dashboard');
+                } catch (err) {
+                  setOtpError(err.response?.data?.message || 'OTP verification failed');
+                } finally {
+                  setVerifyingOtp(false);
+                }
+              }}
+            >
+              <div className="form-group" style={{ marginBottom: '1rem' }}>
+                <label className="form-label">6-Digit OTP</label>
+                <input
+                  type="text"
+                  className="form-input"
+                  maxLength={6}
+                  required
+                  placeholder="Enter 6-digit OTP"
+                  value={otpInput}
+                  onChange={(e) => setOtpInput(e.target.value)}
+                />
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem' }}>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={() => navigate('/dashboard')}
+                >
+                  Verify Later
+                </button>
+                <button type="submit" className="btn btn-primary" disabled={verifyingOtp}>
+                  {verifyingOtp ? 'Verifying...' : 'Verify & Continue'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

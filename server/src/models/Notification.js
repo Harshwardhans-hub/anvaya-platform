@@ -26,6 +26,12 @@ const notificationSchema = new mongoose.Schema(
         'request_accepted',
         'request_rejected',
         'session_scheduled',
+        'opportunity_posted',
+        'event_created',
+        'account_verified',
+        'account_rejected',
+        'new_message',
+        'recommendation_approved',
         'system',
       ],
       required: true,
@@ -42,7 +48,6 @@ const notificationSchema = new mongoose.Schema(
     },
     relatedId: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'MentorshipRequest',
     },
     isRead: {
       type: Boolean,

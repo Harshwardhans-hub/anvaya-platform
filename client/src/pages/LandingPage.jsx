@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react';
 import {
   GraduationCap,
   Users,
@@ -6,7 +5,6 @@ import {
   BookOpen,
   ArrowRight,
   Sparkles,
-  CheckCircle,
   ChevronRight,
   Globe,
   MessageCircle,
@@ -16,7 +14,6 @@ import {
   Shield,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import api from '../services/api';
 import './LandingPage.css';
 
 /**
@@ -26,31 +23,10 @@ import './LandingPage.css';
  * 1. A hero section with the ANVAYA tagline
  * 2. Key features of the platform
  * 3. How it works (3 steps)
- * 4. Stats counter
- * 5. Call-to-action
- *
- * We also call the /api/health endpoint to verify the backend is running
- * and display a subtle connection indicator.
+ * 4. Call-to-action
  */
 
 const LandingPage = () => {
-  const [serverStatus, setServerStatus] = useState('checking');
-
-  useEffect(() => {
-    // Check if the backend API is reachable
-    const checkHealth = async () => {
-      try {
-        const response = await api.get('/health');
-        if (response.data.success) {
-          setServerStatus('connected');
-        }
-      } catch {
-        setServerStatus('disconnected');
-      }
-    };
-    checkHealth();
-  }, []);
-
   const features = [
     {
       icon: <Users size={28} />,
@@ -111,25 +87,8 @@ const LandingPage = () => {
     },
   ];
 
-  const stats = [
-    { value: '500+', label: 'Alumni Registered' },
-    { value: '1,200+', label: 'Students Connected' },
-    { value: '150+', label: 'Mentorships Active' },
-    { value: '80+', label: 'Opportunities Posted' },
-  ];
-
   return (
     <div className="landing-page">
-      {/* ── Server Status Indicator ── */}
-      <div className={`server-status server-status--${serverStatus}`}>
-        <CheckCircle size={14} />
-        <span>
-          {serverStatus === 'connected' && 'API Connected'}
-          {serverStatus === 'checking' && 'Connecting...'}
-          {serverStatus === 'disconnected' && 'API Offline'}
-        </span>
-      </div>
-
       {/* ── Hero Section ── */}
       <section className="hero">
         <div className="hero__bg-pattern" aria-hidden="true">
@@ -222,21 +181,6 @@ const LandingPage = () => {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ── Stats ── */}
-      <section className="stats">
-        <div className="container">
-          <div className="stats__grid">
-            {stats.map((stat, index) => (
-              <div className="stat-item" key={index}>
-                <span className="stat-item__value">{stat.value}</span>
-                <span className="stat-item__label">{stat.label}</span>
-              </div>
-            ))}
-          </div>
-          <p className="stats__note">* Demo statistics for illustration</p>
         </div>
       </section>
 

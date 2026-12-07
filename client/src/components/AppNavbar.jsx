@@ -7,11 +7,14 @@ import {
   User,
   LogOut,
   Bell,
-  Check,
-  CheckCheck,
+  Briefcase,
+  Calendar,
+  BookOpen,
+  MessageSquare,
+  ShieldCheck,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import api from '../services/api';
+import api, { getAssetUrl } from '../services/api';
 import './AppNavbar.css';
 
 /**
@@ -33,11 +36,18 @@ const AppNavbar = () => {
   };
 
   const navItems = [
-    { label: 'Dashboard', path: '/dashboard', icon: <LayoutDashboard size={17} /> },
-    ...(user?.role !== 'alumni'
-      ? [{ label: 'Alumni Directory', path: '/alumni', icon: <Users size={17} /> }]
+    { label: 'Dashboard', path: '/dashboard', icon: <LayoutDashboard size={16} /> },
+    ...(user?.role === 'student'
+      ? [{ label: 'Alumni', path: '/alumni', icon: <Users size={16} /> }]
       : []),
-    { label: 'My Profile', path: '/profile', icon: <User size={17} /> },
+    { label: 'Opportunities', path: '/opportunities', icon: <Briefcase size={16} /> },
+    { label: 'Events', path: '/events', icon: <Calendar size={16} /> },
+    { label: 'Resources', path: '/resources', icon: <BookOpen size={16} /> },
+    { label: 'Messages', path: '/messages', icon: <MessageSquare size={16} /> },
+    ...(user?.role === 'admin'
+      ? [{ label: 'Admin', path: '/admin', icon: <ShieldCheck size={16} /> }]
+      : []),
+    { label: 'Profile', path: '/profile', icon: <User size={16} /> },
   ];
 
   const initials = user?.name ? user.name.charAt(0).toUpperCase() : 'U';
@@ -190,7 +200,16 @@ const AppNavbar = () => {
 
           {/* User Profile Badge */}
           <Link to="/profile" className="app-navbar__user" title="View your profile">
-            <div className="app-navbar__avatar">{initials}</div>
+            {user?.avatar ? (
+              <img
+                src={getAssetUrl(user.avatar)}
+                alt={user.name}
+                className="app-navbar__avatar"
+                style={{ objectFit: 'cover' }}
+              />
+            ) : (
+              <div className="app-navbar__avatar">{initials}</div>
+            )}
             <div className="app-navbar__user-details">
               <span className="app-navbar__user-name">{user?.name}</span>
               <span
@@ -198,7 +217,11 @@ const AppNavbar = () => {
                   user?.role || 'student'
                 }`}
               >
-                {user?.role === 'alumni' ? 'Alumni Mentor' : 'Student'}
+                {user?.role === 'alumni'
+                  ? 'Alumni Mentor'
+                  : user?.role === 'admin'
+                  ? 'Admin'
+                  : 'Student'}
               </span>
             </div>
           </Link>

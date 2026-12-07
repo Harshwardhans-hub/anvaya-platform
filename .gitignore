@@ -35,6 +35,9 @@ desktop.ini
 *.log
 npm-debug.log*
 
+# Runtime uploads
+server/uploads/
+
 # Coverage / Test
 coverage/
 

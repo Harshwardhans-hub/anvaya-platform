@@ -19,7 +19,32 @@ const studentProfileSchema = new mongoose.Schema(
       required: true,
       unique: true,
     },
+    rollNo: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    department: {
+      type: String,
+      trim: true,
+      default: 'Computer Science and Engineering',
+    },
     branch: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    gender: {
+      type: String,
+      enum: ['Male', 'Female', 'Other', 'Prefer not to say', ''],
+      default: '',
+    },
+    dob: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    resumeUrl: {
       type: String,
       trim: true,
       default: '',

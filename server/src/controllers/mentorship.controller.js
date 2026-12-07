@@ -4,6 +4,7 @@ const Notification = require('../models/Notification');
 const User = require('../models/User');
 const StudentProfile = require('../models/StudentProfile');
 const AlumniProfile = require('../models/AlumniProfile');
+const { sendMail } = require('../utils/mailer');
 
 /**
  * Mentorship Controller
@@ -32,7 +33,7 @@ const createRequest = async (req, res) => {
       });
     }
 
-    const { alumniId, message, topic } = req.body;
+    const { alumniId, message, topic, preferredMode } = req.body;
 
     if (!alumniId || !mongoose.Types.ObjectId.isValid(alumniId)) {
       return res.status(400).json({
@@ -96,10 +97,11 @@ const createRequest = async (req, res) => {
       alumni: targetAlumniUserId,
       topic: topic?.trim() || 'General Career Guidance',
       message: message.trim(),
+      preferredMode: preferredMode || 'Video Call',
       status: 'pending',
     });
 
-    // 5. Create in-app Notification for the Alumni
+    // 5. Create in-app Notification + email alert for the Alumni
     await Notification.create({
       recipient: targetAlumniUserId,
       sender: studentId,
@@ -107,6 +109,11 @@ const createRequest = async (req, res) => {
       title: 'New Mentorship Request',
       message: `${req.user.name} sent you a mentorship request: "${mentorshipRequest.topic}".`,
       relatedId: mentorshipRequest._id,
+    });
+    sendMail({
+      to: alumniUser.email,
+      subject: `ANVAYA — New Mentorship Request from ${req.user.name}`,
+      text: `${req.user.name} sent you a mentorship request on "${mentorshipRequest.topic}": ${mentorshipRequest.message}`,
     });
 
     // Populate user details for response
@@ -256,6 +263,14 @@ const updateRequestStatus = async (req, res) => {
       relatedId: request._id,
     });
 
+    if (request.student?.email) {
+      sendMail({
+        to: request.student.email,
+        subject: `ANVAYA — Mentorship Request ${status}`,
+        text: `${req.user.name} ${status} your mentorship request.${responseNote ? ` Note: ${responseNote.trim()}` : ''}`,
+      });
+    }
+
     res.status(200).json({
       success: true,
       message: `Mentorship request ${status} successfully`,
@@ -348,6 +363,14 @@ const scheduleSession = async (req, res) => {
       relatedId: request._id,
     });
 
+    if (request.student?.email) {
+      sendMail({
+        to: request.student.email,
+        subject: 'ANVAYA — Mentorship Session Scheduled',
+        text: `${req.user.name} scheduled your ${request.session.mode} session on ${sessionDate.toDateString()} at ${request.session.time}. Details: ${request.session.locationDetails}`,
+      });
+    }
+
     res.status(200).json({
       success: true,
       message: 'Mentorship session scheduled successfully!',
@@ -432,6 +455,24 @@ const getMentorshipStats = async (req, res) => {
         scheduledCount,
         profileCompletion: Math.min(100, completionScore),
         profile: alumniProfile,
+      };
+    } else if (role === 'admin') {
+      const [pendingCount, acceptedCount, rejectedCount, scheduledCount, totalRequests] =
+        await Promise.all([
+          MentorshipRequest.countDocuments({ status: 'pending' }),
+          MentorshipRequest.countDocuments({ status: 'accepted' }),
+          MentorshipRequest.countDocuments({ status: 'rejected' }),
+          MentorshipRequest.countDocuments({ 'session.isScheduled': true }),
+          MentorshipRequest.countDocuments(),
+        ]);
+
+      stats = {
+        role: 'admin',
+        pendingCount,
+        acceptedCount,
+        rejectedCount,
+        scheduledCount,
+        totalRequests,
       };
     } else {
       // Student stats
